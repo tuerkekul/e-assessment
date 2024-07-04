@@ -25,6 +25,16 @@ feedback_templates = {
                 "correct_answer": "Rest einer Division",
                 "wrong_answers": ["Division", "Multiplikation", "Potenzierung", "Subtraktion", "Addition", "Exponentiation", "Quotient"]
             },
+            {
+                "template": "Was passiert, wenn in der ersten if Abfrage ({V1} % {V2} == {V3}) und in der elif Abfrage ({V1} % {V3} == {V2}) steht?",
+                "type": "freitext",
+                "answer": "Der Code bleibt funktional gleich, da die Bedingungen lediglich vertauscht werden. if prüft auf ungerade Zahlen und elif auf gerade Zahlen.",
+                "variables": {
+                    "V1": ["Zahl", "Nummer", "Wert"],
+                    "V2": ["1", "3", "5"],
+                    "V3": ["0", "2", "4"]
+                }
+            },
             #Weitere Feedbackfragen
         ]
     },
@@ -42,25 +52,34 @@ def check_code(task_id, user_code):
     )
     return response.choices[0].text.strip() == "Correct"
 
+def replace_variables(template, variables):
+    for var, values in variables.items():
+        value = random.choice(values)
+        template = template.replace(f"{{{var}}}", value)
+    return template
+
 def generate_feedback_questions(task_id):
     template = feedback_templates.get(task_id, {})
     questions = template.get("questions", [])
     generated_questions = []
     for index, question in enumerate(questions):
+        question_text = question["template"]
+        if "variables" in question:
+            question_text = replace_variables(question_text, question["variables"])
         if question["type"] == "single_choice":
             correct_answer = question["correct_answer"]
             wrong_answers = random.sample(question["wrong_answers"], 3)
             all_answers = wrong_answers + [correct_answer]
             random.shuffle(all_answers)
             generated_questions.append({
-                "question": question["template"],
+                "question": question_text,
                 "type": question["type"],
                 "options": all_answers,
                 "correct_answer": correct_answer  # Speichern der korrekten Antwort
             })
         elif question["type"] == "freitext":
             generated_questions.append({
-                "question": question["template"],
+                "question": question_text,
                 "type": question["type"],
                 "answer": question["answer"]
             })
@@ -88,12 +107,24 @@ def check_deep_dive_answer():
     data = request.get_json()
     task_id = data['task_id']
     question_number = data['questionNumber']
-    answer = data['answer']
+    user_answer = data['answer']
     
-    correct_answer = generated_feedback[task_id][question_number]['correct_answer']
-    is_correct = answer == correct_answer
+    question_data = generated_feedback[task_id][question_number]
+    correct_answer = question_data['answer']
+    question_type = question_data['type']
+
+    if question_type == "freitext":
+        response = openai.Completion.create(
+            engine="text-davinci-003",
+            prompt=f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answer}\nRespond with 'Correct' or 'Incorrect'.",
+            max_tokens=10
+        )
+        is_correct = response.choices[0].text.strip() == "Correct"
+    else:
+        is_correct = user_answer == correct_answer
     
     return jsonify(correct=is_correct)
+
 
 if __name__ == '__main__':
     app.run(debug=True)
