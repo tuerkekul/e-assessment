@@ -1,7 +1,6 @@
 from flask import Flask, render_template, request, jsonify
-from openai import OpenAI
-
-client = OpenAI(api_key='***REMOVED***')
+import openai
+openai.api_key = '***REMOVED***'
 import random
 import sys
 import io
@@ -48,17 +47,27 @@ generated_feedback = {}
 
 def check_code(task_id, user_code):
     task = tasks[task_id]
-    response = client.completions.create(engine="text-davinci-003",
-    prompt=f"Check if the following code solves the task correctly:\nTask: {task['description']}\nCode:\n{user_code}\nSolution:\n{task['solution']}\nAnswer only with 'Correct' or 'Incorrect'.",
-    max_tokens=10)
-    return response.choices[0].text.strip() == "Correct"
+    response = openai.ChatCompletion.create(
+        model="gpt-4o",
+        messages=[
+            {"role": "system", "content": "You are a helpful assistant."},
+            {"role": "user", "content": f"Check if the following code solves the task correctly:\nTask: {task['description']}\nCode:\n{user_code}\nSolution:\n{task['solution']}\nAnswer only with 'Correct' or 'Incorrect'."}
+        ],
+        max_tokens=10
+    )
+    return response.choices[0].message['content'].strip() == "Correct"
 
 def get_feedback(task_id, user_code):
     task = tasks[task_id]
-    response = client.completions.create(engine="text-davinci-003",
-    prompt=f"Provide feedback on the following code:\nTask: {task['description']}\nCode:\n{user_code}",
-    max_tokens=150)
-    return response.choices[0].text.strip()
+    response = openai.ChatCompletion.create(
+        model="gpt-4o",
+        messages=[
+            {"role": "system", "content": "You are a helpful assistant."},
+            {"role": "user", "content": f"Provide feedback on the following code:\nTask: {task['description']}\nCode:\n{user_code}"}
+        ],
+        max_tokens=150
+    )
+    return response.choices[0].message['content'].strip()
 
 def replace_variables(template, variables):
     for var, values in variables.items():
@@ -125,10 +134,15 @@ def check_deep_dive_answer():
     question_type = question_data['type']
 
     if question_type == "freitext":
-        response = client.completions.create(engine="text-davinci-003",
-        prompt=f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answer}\nRespond with 'Correct' or 'Incorrect'.",
-        max_tokens=10)
-        is_correct = response.choices[0].text.strip() == "Correct"
+        response = openai.ChatCompletion.create(
+            model="gpt-4o",
+            messages=[
+                {"role": "system", "content": "You are a helpful assistant."},
+                {"role": "user", "content": f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answer}\nRespond with 'Correct' or 'Incorrect'."}
+            ],
+            max_tokens=10
+        )
+        is_correct = response.choices[0].message['content'].strip() == "Correct"
     else:
         is_correct = user_answer == correct_answer
 

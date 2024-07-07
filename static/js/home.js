@@ -30,6 +30,11 @@ document.addEventListener("DOMContentLoaded", function() {
                 document.getElementById('feedback').classList.remove('text-success');
             }
             document.getElementById('written-feedback').textContent = data.feedback;
+
+            // API Feedback anzeigen
+            var apiFeedback = document.getElementById('api-feedback');
+            apiFeedback.textContent = data.feedback;
+            apiFeedback.style.display = 'block';
         });
     });
 
@@ -54,5 +59,31 @@ document.addEventListener("DOMContentLoaded", function() {
         var originalCode = document.querySelector('textarea[name="solution"]').textContent;
         editor.setValue(originalCode);
         document.getElementById('output').style.display = 'none';
+        document.getElementById('api-feedback').style.display = 'none'; // API Feedback ausblenden
     });
+
+    document.getElementById('run-button').addEventListener('click', async () => {
+    const solution = document.getElementById('solution').value;
+
+    try {
+        const response = await fetch('/api/run_code', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ code: solution }),
+        });
+
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+
+        const result = await response.json();
+        document.getElementById('output').innerText = result.output;
+    } catch (error) {
+        console.error('Error:', error);
+        document.getElementById('feedback').innerText = 'Error: ' + error.message;
+    }
+});
+
 });
