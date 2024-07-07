@@ -1,9 +1,12 @@
 from flask import Flask, render_template, request, jsonify
-import openai
+from openai import OpenAI
+
+client = OpenAI(api_key='***REMOVED***')
 import random
+import sys
+import io
 
 app = Flask(__name__)
-openai.api_key = 'YOUR_OPENAI_API_KEY'
 
 # Aufgaben und Lösung
 tasks = {
@@ -12,7 +15,7 @@ tasks = {
         "code": "Zahl = *DeineTestzahl* \nif(****):\n print(\"Deine Zahl ist gerade:\", + Zahl)\nelif (****):\n print(\"Deine Zahl ist ungerade:\", + Zahl)\nelse:\n print(\"Fehler! Hast du eine Zahl eingegeben?\")",
         "solution": "Zahl = *DeineTestzahl* \nif(Zahl % 2 == 0):\n print(\"Deine Zahl ist gerade:\", + Zahl)\nelif (Zahl % 2 == 1):\n print(\"Deine Zahl ist ungerade:\", + Zahl)\nelse:\n print(\"Fehler! Hast du eine Zahl eingegeben?\")"
     },
-    #Weitere Aufgaben
+    # Weitere Aufgaben
 }
 
 # Feedbackvorlagen
@@ -35,22 +38,27 @@ feedback_templates = {
                     "V3": ["0", "2", "4"]
                 }
             },
-            #Weitere Feedbackfragen
+            # Weitere Feedbackfragen
         ]
     },
 }
 
-#Speicher
+# Speicher
 generated_feedback = {}
 
 def check_code(task_id, user_code):
     task = tasks[task_id]
-    response = openai.Completion.create(
-        engine="text-davinci-003",
-        prompt=f"Check if the following code solves the task correctly:\nTask: {task['description']}\nCode:\n{user_code}\nSolution:\n{task['solution']}\nAnswer only with 'Correct' or 'Incorrect'.",
-        max_tokens=10
-    )
+    response = client.completions.create(engine="text-davinci-003",
+    prompt=f"Check if the following code solves the task correctly:\nTask: {task['description']}\nCode:\n{user_code}\nSolution:\n{task['solution']}\nAnswer only with 'Correct' or 'Incorrect'.",
+    max_tokens=10)
     return response.choices[0].text.strip() == "Correct"
+
+def get_feedback(task_id, user_code):
+    task = tasks[task_id]
+    response = client.completions.create(engine="text-davinci-003",
+    prompt=f"Provide feedback on the following code:\nTask: {task['description']}\nCode:\n{user_code}",
+    max_tokens=150)
+    return response.choices[0].text.strip()
 
 def replace_variables(template, variables):
     for var, values in variables.items():
@@ -88,7 +96,9 @@ def generate_feedback_questions(task_id):
 
 @app.route('/')
 def home():
-    return render_template('home.html')
+    task_id = "task1"  # Beispielhaft eine feste Aufgabe auswählen
+    task = tasks[task_id]
+    return render_template('home.html', task=task['description'], code=task['code'], task_id=task_id)
 
 @app.route('/deep-dive.html')
 def deep_dive():
@@ -100,7 +110,8 @@ def check_solution():
     task_id = data['task_id']
     solution = data['solution']
     is_correct = check_code(task_id, solution)
-    return jsonify(correct=is_correct)
+    feedback = get_feedback(task_id, solution)
+    return jsonify(correct=is_correct, feedback=feedback)
 
 @app.route('/check-deep-dive-answer', methods=['POST'])
 def check_deep_dive_answer():
@@ -108,23 +119,35 @@ def check_deep_dive_answer():
     task_id = data['task_id']
     question_number = data['questionNumber']
     user_answer = data['answer']
-    
+
     question_data = generated_feedback[task_id][question_number]
     correct_answer = question_data['answer']
     question_type = question_data['type']
 
     if question_type == "freitext":
-        response = openai.Completion.create(
-            engine="text-davinci-003",
-            prompt=f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answer}\nRespond with 'Correct' or 'Incorrect'.",
-            max_tokens=10
-        )
+        response = client.completions.create(engine="text-davinci-003",
+        prompt=f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answer}\nRespond with 'Correct' or 'Incorrect'.",
+        max_tokens=10)
         is_correct = response.choices[0].text.strip() == "Correct"
     else:
         is_correct = user_answer == correct_answer
-    
+
     return jsonify(correct=is_correct)
 
+@app.route('/run-code', methods=['POST'])
+def run_code():
+    data = request.get_json()
+    code = data['code']
+    try:
+        # Capture the output
+        old_stdout = sys.stdout
+        sys.stdout = io.StringIO()
+        exec(code, {})
+        output = sys.stdout.getvalue()
+        sys.stdout = old_stdout
+        return jsonify(output=output)
+    except Exception as e:
+        return jsonify(output=str(e))
 
 if __name__ == '__main__':
     app.run(debug=True)

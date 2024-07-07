@@ -9,12 +9,13 @@ document.addEventListener("DOMContentLoaded", function() {
 
     document.getElementById('submit-button').addEventListener('click', function() {
         var solution = editor.getValue();
+        var taskId = document.getElementById('task-id').value;
         fetch('/check-solution', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ solution: solution }),
+            body: JSON.stringify({ task_id: taskId, solution: solution }),
         })
         .then(response => response.json())
         .then(data => {
@@ -28,6 +29,30 @@ document.addEventListener("DOMContentLoaded", function() {
                 document.getElementById('feedback').classList.add('text-danger');
                 document.getElementById('feedback').classList.remove('text-success');
             }
+            document.getElementById('written-feedback').textContent = data.feedback;
         });
+    });
+
+    document.getElementById('run-button').addEventListener('click', function() {
+        var code = editor.getValue();
+        fetch('/run-code', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ code: code }),
+        })
+        .then(response => response.json())
+        .then(data => {
+            var output = document.getElementById('output');
+            output.textContent = data.output;
+            output.style.display = 'block';
+        });
+    });
+
+    document.getElementById('reset-button').addEventListener('click', function() {
+        var originalCode = document.querySelector('textarea[name="solution"]').textContent;
+        editor.setValue(originalCode);
+        document.getElementById('output').style.display = 'none';
     });
 });

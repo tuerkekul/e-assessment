@@ -1,11 +1,12 @@
 function submitAnswer(questionNumber) {
     var answer = document.getElementById('answer' + questionNumber).value;
+    var taskId = "task1";  // Beispielhaft eine feste Aufgabe auswählen
     fetch('/check-deep-dive-answer', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ questionNumber: questionNumber, answer: answer }),
+        body: JSON.stringify({ task_id: taskId, questionNumber: questionNumber, answer: answer }),
     })
     .then(response => response.json())
     .then(data => {

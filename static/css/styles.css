@@ -83,3 +83,28 @@ h1.dark-mode {
     border: 1px solid #555 !important;
     box-shadow: none !important;
 }
+
+#output.dark-mode {
+    background-color: transparent;
+    color: #e0e0e0;
+    border: none;
+    padding: 10px 0;
+}
+
+/* Stile für den Reset-Button */
+.btn-reset {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-left: 10px;
+}
+
+.btn-reset img {
+    width: 24px;
+    height: 24px;
+}
+
+/* Abstand zu den Buttons */
+.button-group {
+    margin-top: 15px;
+}
