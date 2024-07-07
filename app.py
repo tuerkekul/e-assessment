@@ -1,11 +1,11 @@
 from flask import Flask, render_template, request, jsonify
 import openai
-openai.api_key = '***REMOVED***'
 import random
 import sys
 import io
 
 app = Flask(__name__)
+openai.api_key = '***REMOVED***'  # Setze hier deinen OpenAI API-Key
 
 # Aufgaben und Lösung
 tasks = {
@@ -48,26 +48,24 @@ generated_feedback = {}
 def check_code(task_id, user_code):
     task = tasks[task_id]
     response = openai.ChatCompletion.create(
-        model="gpt-4o",
+        model="gpt-3.5-turbo",
         messages=[
             {"role": "system", "content": "You are a helpful assistant."},
             {"role": "user", "content": f"Check if the following code solves the task correctly:\nTask: {task['description']}\nCode:\n{user_code}\nSolution:\n{task['solution']}\nAnswer only with 'Correct' or 'Incorrect'."}
-        ],
-        max_tokens=10
+        ]
     )
-    return response.choices[0].message['content'].strip() == "Correct"
+    return response['choices'][0]['message']['content'].strip() == "Correct"
 
 def get_feedback(task_id, user_code):
     task = tasks[task_id]
     response = openai.ChatCompletion.create(
-        model="gpt-4o",
+        model="gpt-3.5-turbo",
         messages=[
             {"role": "system", "content": "You are a helpful assistant."},
             {"role": "user", "content": f"Provide feedback on the following code:\nTask: {task['description']}\nCode:\n{user_code}"}
-        ],
-        max_tokens=150
+        ]
     )
-    return response.choices[0].message['content'].strip()
+    return response['choices'][0]['message']['content'].strip()
 
 def replace_variables(template, variables):
     for var, values in variables.items():
@@ -111,7 +109,9 @@ def home():
 
 @app.route('/deep-dive.html')
 def deep_dive():
-    return render_template('deep-dive.html')
+    task_id = "task1"  # Beispielhaft eine feste Aufgabe auswählen
+    questions = generate_feedback_questions(task_id)
+    return render_template('deep-dive.html', questions=questions, task_id=task_id)
 
 @app.route('/check-solution', methods=['POST'])
 def check_solution():
@@ -126,26 +126,30 @@ def check_solution():
 def check_deep_dive_answer():
     data = request.get_json()
     task_id = data['task_id']
-    question_number = data['questionNumber']
+    question_number = data['question_index']
     user_answer = data['answer']
-
+    
     question_data = generated_feedback[task_id][question_number]
-    correct_answer = question_data['answer']
+    correct_answer = question_data.get('correct_answer')
     question_type = question_data['type']
 
     if question_type == "freitext":
         response = openai.ChatCompletion.create(
-            model="gpt-4o",
+            model="gpt-3.5-turbo",
             messages=[
                 {"role": "system", "content": "You are a helpful assistant."},
                 {"role": "user", "content": f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answer}\nRespond with 'Correct' or 'Incorrect'."}
-            ],
-            max_tokens=10
+            ]
         )
-        is_correct = response.choices[0].message['content'].strip() == "Correct"
-    else:
+        is_correct = response['choices'][0]['message']['content'].strip() == "Correct"
+    elif question_type == "single_choice":
         is_correct = user_answer == correct_answer
-
+    elif question_type == "multiple_choice":
+        # Multiple-Choice: Überprüfen, ob ausschließlich alle richtigen Antworten gewählt wurden
+        correct_answers = set(question_data['correct_answer'])
+        user_answers = set(user_answer)
+        is_correct = user_answers == correct_answers
+    
     return jsonify(correct=is_correct)
 
 @app.route('/run-code', methods=['POST'])
