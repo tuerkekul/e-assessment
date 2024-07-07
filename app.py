@@ -22,7 +22,7 @@ feedback_templates = {
     "task1": {
         "questions": [
             {
-                "template": "Was bedeutet % (Modulo), wenn man den Kommentar weglässt?",
+                "template": "Was bedeutet % (Modulo)?",
                 "type": "single_choice",
                 "correct_answer": "Rest einer Division",
                 "wrong_answers": ["Division", "Multiplikation", "Potenzierung", "Subtraktion", "Addition", "Exponentiation", "Quotient"]
