@@ -3,16 +3,17 @@ import openai
 import random
 import sys
 import io
+import re
 
 app = Flask(__name__)
-openai.api_key = '***REMOVED***'  # Setze hier deinen OpenAI API-Key
+openai.api_key = '***REMOVED***'  
 
 # Aufgaben und Lösung
 tasks = {
     "task1": {
         "description": "Passe den Code an den Stellen mit einem Stern (*) an, sodass eine eingegebene Zahl bei *DeineTestzahl* nach mathematischem Verständnis in gerade und ungerade Zahlen eindeutig zugewiesen wird.",
         "code": "Zahl = *DeineTestzahl* \nif(****):\n print(\"Deine Zahl ist gerade:\", + Zahl)\nelif (****):\n print(\"Deine Zahl ist ungerade:\", + Zahl)\nelse:\n print(\"Fehler! Hast du eine Zahl eingegeben?\")",
-        "solution": "Zahl = *DeineTestzahl* \nif(Zahl % 2 == 0):\n print(\"Deine Zahl ist gerade:\", + Zahl)\nelif (Zahl % 2 == 1):\n print(\"Deine Zahl ist ungerade:\", + Zahl)\nelse:\n print(\"Fehler! Hast du eine Zahl eingegeben?\")"
+        "solution": "Zahl = *DeineTestzahl*\nif(Zahl % 2 == 0):\n print(\"Deine Zahl ist gerade:\", + Zahl)\nelif (Zahl % 2 == 1):\n print(\"Deine Zahl ist ungerade:\", + Zahl)\nelse:\n print(\"Fehler! Hast du eine Zahl eingegeben?\")"
     },
     # Weitere Aufgaben
 }
@@ -45,13 +46,26 @@ feedback_templates = {
 # Speicher
 generated_feedback = {}
 
+def extract_number_from_code(user_code):
+    match = re.search(r'Zahl\s*=\s*(\d+)', user_code)
+    if match:
+        return match.group(1)
+    return None
+
 def check_code(task_id, user_code):
     task = tasks[task_id]
+    if "*DeineTestzahl*" in task["solution"]:
+        user_number = extract_number_from_code(user_code)
+        if user_number is None:
+            return False  # Wenn keine Zahl extrahiert werden kann, ist die Antwort falsch.
+        user_solution = task["solution"].replace("*DeineTestzahl*", user_number)
+    else:
+        user_solution = task["solution"]
     response = openai.ChatCompletion.create(
-        model="gpt-3.5-turbo",
+        model="gpt-4o",
         messages=[
             {"role": "system", "content": "You are a helpful assistant."},
-            {"role": "user", "content": f"Check if the following code solves the task correctly:\nTask: {task['description']}\nCode:\n{user_code}\nSolution:\n{task['solution']}\nAnswer only with 'Correct' or 'Incorrect'."}
+            {"role": "user", "content": f"Check if the following code solves the task correctly:\nTask: {task['description']}\nCode:\n{user_code}\nSolution:\n{user_solution}\nAnswer only with 'Correct' or 'Incorrect'."}
         ]
     )
     return response['choices'][0]['message']['content'].strip() == "Correct"
@@ -59,9 +73,9 @@ def check_code(task_id, user_code):
 def get_feedback(task_id, user_code):
     task = tasks[task_id]
     response = openai.ChatCompletion.create(
-        model="gpt-3.5-turbo",
+        model="gpt-4o",
         messages=[
-            {"role": "system", "content": "You are a helpful assistant."},
+            {"role": "system", "content": "You are a helpful assistant. Answer in German. Give short feedback answers. Don't be too strict with the feedback, the target group is students. Answer with text only and without code blocks."},
             {"role": "user", "content": f"Provide feedback on the following code:\nTask: {task['description']}\nCode:\n{user_code}"}
         ]
     )
@@ -135,7 +149,7 @@ def check_deep_dive_answer():
 
     if question_type == "freitext":
         response = openai.ChatCompletion.create(
-            model="gpt-3.5-turbo",
+            model="gpt-4o",
             messages=[
                 {"role": "system", "content": "You are a helpful assistant."},
                 {"role": "user", "content": f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answer}\nRespond with 'Correct' or 'Incorrect'."}
