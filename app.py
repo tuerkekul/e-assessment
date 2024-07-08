@@ -57,10 +57,12 @@ def check_code(task_id, user_code):
     if "*DeineTestzahl*" in task["solution"]:
         user_number = extract_number_from_code(user_code)
         if user_number is None:
-            return False  # Wenn keine Zahl extrahiert werden kann, ist die Antwort falsch.
+            return False
         user_solution = task["solution"].replace("*DeineTestzahl*", user_number)
     else:
         user_solution = task["solution"]
+
+    # API zur Überprüfung des Codes verwenden
     response = openai.ChatCompletion.create(
         model="gpt-4o",
         messages=[
@@ -68,10 +70,26 @@ def check_code(task_id, user_code):
             {"role": "user", "content": f"Check if the following code solves the task correctly:\nTask: {task['description']}\nCode:\n{user_code}\nSolution:\n{user_solution}\nAnswer only with 'Correct' or 'Incorrect'."}
         ]
     )
-    return response['choices'][0]['message']['content'].strip() == "Correct"
+
+    is_correct = response['choices'][0]['message']['content'].strip().lower() == "correct"
+
+    # Output des Benutzer-Codes und des erwarteten Outputs vergleichen
+    expected_output = run_code({"code": user_solution})["output"]
+    user_output = run_code({"code": user_code})["output"]
+
+    # Output Vergleich einbeziehen
+    return is_correct and (user_output.strip() == expected_output.strip())
+
+
 
 def get_feedback(task_id, user_code):
     task = tasks[task_id]
+    if "*DeineTestzahl*" in user_code:
+        user_number = extract_number_from_code(user_code)
+        if user_number is None:
+            user_number = "eine Zahl"  # Platzhalter, falls keine Zahl extrahiert werden kann
+        user_code = user_code.replace("*DeineTestzahl*", user_number)
+
     response = openai.ChatCompletion.create(
         model="gpt-4o",
         messages=[
@@ -167,19 +185,18 @@ def check_deep_dive_answer():
     return jsonify(correct=is_correct)
 
 @app.route('/run-code', methods=['POST'])
-def run_code():
-    data = request.get_json()
+def run_code(data=None):
+    if data is None:
+        data = request.get_json()
     code = data['code']
     try:
-        # Capture the output
         old_stdout = sys.stdout
-        sys.stdout = io.StringIO()
+        redirected_output = sys.stdout = io.StringIO()
         exec(code, {})
-        output = sys.stdout.getvalue()
         sys.stdout = old_stdout
-        return jsonify(output=output)
+        return {"output": redirected_output.getvalue()}
     except Exception as e:
-        return jsonify(output=str(e))
+        return {"output": str(e)}
 
 if __name__ == '__main__':
     app.run(debug=True)
