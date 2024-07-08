@@ -5,8 +5,34 @@ deepdive_questions = {
             {
                 "template": "Was bedeutet % (Modulo)?",
                 "type": "single_choice",
-                "correct_answer": "Rest einer Division",
-                "wrong_answers": ["Division", "Multiplikation", "Potenzierung", "Subtraktion", "Addition", "Exponentiation", "Quotient"]
+                "correct_answer": "{V1}",
+                "wrong_answers": [
+                    "{V2}",
+                    "{V3}",
+                    "{V4}"
+                ],
+                "variables": {
+                    "V1": [
+                        "Rest einer Division",
+                        "Restwert einer Berechnung",
+                        "Ergebnis der Modulo-Operation"
+                    ],
+                    "V2": [
+                        "Division",
+                        "Teilung",
+                        "Quotient einer Division"
+                    ],
+                    "V3": [
+                        "Multiplikation",
+                        "Produkt",
+                        "Faktor"
+                    ],
+                    "V4": [
+                        "Potenzierung",
+                        "Exponent",
+                        "Potenz"
+                    ]
+                }
             },
             {
                 "template": "Was passiert, wenn in der ersten if Abfrage ({V1} % 2 == 1) und in der elif Abfrage ({V1} % 2 == 0) steht?",
@@ -126,11 +152,11 @@ deepdive_questions = {
             {
                 "template": "Was macht die `range` Funktion in Python?",
                 "type": "single_choice",
-                "correct_answer": "Generiert ein Iterable von Zahlen.",
+                "correct_answer": "{V1}",
                 "wrong_answers": [
-                    "Generiert eine Liste von Zahlen.",
-                    "Generiert einen String von Zahlen.",
-                    "Generiert ein Dictionary von Zahlen."
+                    "{V2}",
+                    "{V3}",
+                    "{V4}"
                 ],
                 "variables": {
                     "V1": [
