@@ -9,6 +9,29 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.6/codemirror.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.6/theme/monokai.min.css">
     <link rel="stylesheet" href="/static/css/styles.css">
+    <script>
+        let startTime = Date.now();
+
+        function sendTimeSpent() {
+            let endTime = Date.now();
+            let timeSpent = (endTime - startTime) / 1000;  // time spent in seconds
+            let taskId = document.getElementById('task-id').value;
+            fetch('/update-time', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    userId: 'test_user',
+                    taskId: taskId,
+                    timeSpent: timeSpent
+                })
+            });
+        }
+
+        window.addEventListener('beforeunload', sendTimeSpent);
+    </script>
+
 </head>
 
 <body class="dark-mode">

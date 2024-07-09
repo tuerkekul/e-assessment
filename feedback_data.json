@@ -6,7 +6,7 @@
                     {
                         "QuestionID": 0,
                         "Response": false,
-                        "Attempts": 2
+                        "Attempts": 3
                     },
                     {
                         "QuestionID": 1,
@@ -14,7 +14,7 @@
                         "Attempts": 3
                     }
                 ],
-                "TimeTaken": 50
+                "TimeTaken": 285.29278491783145
             }
         }
     }

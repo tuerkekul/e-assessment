@@ -1,15 +1,16 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, g
 import openai
 import random
 import sys
 import io
 import re
+import time
 from tasks import tasks
 from deepdive import deepdive_questions
 import LA_manager
 
 app = Flask(__name__)
-openai.api_key = '***REMOVED***'  
+openai.api_key = '***REMOVED***'
 
 # Speicher
 generated_feedback = {}
@@ -20,6 +21,7 @@ def extract_number_from_code(user_code):
     if match:
         return match.group(1)
     return None
+
 
 def check_code(task_id, user_code):
     task = tasks[task_id]
@@ -36,7 +38,8 @@ def check_code(task_id, user_code):
         model="gpt-4o",
         messages=[
             {"role": "system", "content": "You are a helpful assistant."},
-            {"role": "user", "content": f"Check if the following code solves the task correctly:\nTask: {task['description']}\nCode:\n{user_code}\nSolution:\n{user_solution}\nAnswer only with 'Correct' or 'Incorrect'."}
+            {"role": "user",
+             "content": f"Check if the following code solves the task correctly:\nTask: {task['description']}\nCode:\n{user_code}\nSolution:\n{user_solution}\nAnswer only with 'Correct' or 'Incorrect'."}
         ]
     )
 
@@ -50,7 +53,6 @@ def check_code(task_id, user_code):
     return is_correct and (user_output.strip() == expected_output.strip())
 
 
-
 def get_feedback(task_id, user_code):
     task = tasks[task_id]
     if "*DeineTestzahl*" in user_code:
@@ -62,17 +64,21 @@ def get_feedback(task_id, user_code):
     response = openai.ChatCompletion.create(
         model="gpt-4o",
         messages=[
-            {"role": "system", "content": "You are a helpful assistant. Answer in German. Give short feedback answers. Don't be too strict with the feedback, the target group is students. Answer with text only and without code blocks. If the answer is wrong, don't say the correct answer directly, but give a hint."},
-            {"role": "user", "content": f"Provide feedback on the following code:\nTask: {task['description']}\nCode:\n{user_code}"}
+            {"role": "system",
+             "content": "You are a helpful assistant. Answer in German. Give short feedback answers. Don't be too strict with the feedback, the target group is students. Answer with text only and without code blocks. If the answer is wrong, don't say the correct answer directly, but give a hint."},
+            {"role": "user",
+             "content": f"Provide feedback on the following code:\nTask: {task['description']}\nCode:\n{user_code}"}
         ]
     )
     return response['choices'][0]['message']['content'].strip()
+
 
 def replace_variables(template, variables):
     for var, values in variables.items():
         value = random.choice(values)
         template = template.replace(f"{{{var}}}", value)
     return template
+
 
 def generate_feedback_questions(task_id):
     template = deepdive_questions.get(task_id, {})
@@ -106,14 +112,18 @@ def generate_feedback_questions(task_id):
 @app.route('/')
 def home():
     task_id = "task1"  # Beispielhaft eine feste Aufgabe auswählen
+    g.task_id = "task1"
     task = tasks[task_id]
     return render_template('home.html', task=task['description'], code=task['code'], task_id=task_id)
+
 
 @app.route('/deep-dive.html')
 def deep_dive():
     task_id = "task1"  # Beispielhaft eine feste Aufgabe auswählen
+    g.task_id = "task1"
     questions = generate_feedback_questions(task_id)
     return render_template('deep-dive.html', questions=questions, task_id=task_id)
+
 
 @app.route('/check-solution', methods=['POST'])
 def check_solution():
@@ -125,7 +135,6 @@ def check_solution():
 
     # Use LA_manager to increment submission count
     LA_manager.update_feedback("test_user", task_id, 0, is_correct, 1, 10)
-
 
     return jsonify(correct=is_correct, feedback=feedback)
 
@@ -148,7 +157,8 @@ def check_deep_dive_answer():
             model="gpt-4o",
             messages=[
                 {"role": "system", "content": "You are a helpful assistant."},
-                {"role": "user", "content": f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answer}\nRespond with 'Correct' or 'Incorrect'."}
+                {"role": "user",
+                 "content": f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answer}\nRespond with 'Correct' or 'Incorrect'."}
             ]
         )
         is_correct = response['choices'][0]['message']['content'].strip() == "Correct"
@@ -161,8 +171,9 @@ def check_deep_dive_answer():
         is_correct = user_answers == correct_answers
 
     # Use LA_manager to increment submission count
-    LA_manager.update_feedback("test_user", task_id, question_number+1, is_correct, 1, 10)
+    LA_manager.update_feedback("test_user", task_id, question_number + 1, is_correct, 1, 10)
     return jsonify(correct=is_correct)
+
 
 @app.route('/task-details/<task_id>', methods=['GET'])
 def get_task_details(task_id):
@@ -171,6 +182,7 @@ def get_task_details(task_id):
         return jsonify(description=task['description'], solution=task['solution'])
     else:
         return jsonify(description="Aufgabe nicht gefunden", solution=""), 404
+
 
 @app.route('/run-code', methods=['POST'])
 def run_code(data=None):
@@ -185,6 +197,25 @@ def run_code(data=None):
         return {"output": redirected_output.getvalue()}
     except Exception as e:
         return {"output": str(e)}
+
+
+@app.route('/update-time', methods=['POST'])
+def update_time():
+    data = request.get_json()
+    user_id = data['userId']
+    task_id = data['taskId']
+    time_spent = data['timeSpent']
+
+    # Assuming 'update_feedback' is the function that updates your JSON file
+    # You might need to adjust this part to correctly update the time spent on a specific question
+    LA_manager.update_time_taken(user_id, task_id, time_spent)
+    print(time_spent)
+
+    return jsonify(success=True)
+
+
+
+
 
 if __name__ == '__main__':
     app.run(debug=True)

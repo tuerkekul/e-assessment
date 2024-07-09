@@ -17,7 +17,7 @@ def save_data(data):
         json.dump(data, file, indent=4)
 
 
-def update_feedback(user_id, task_id, question_id, response, attempts, time_taken):
+def update_feedback(user_id, task_id, question_id, response, attempts):
     data = load_data()
 
     # Ensure the user exists
@@ -27,10 +27,6 @@ def update_feedback(user_id, task_id, question_id, response, attempts, time_take
     # Ensure the task exists for the user
     if task_id not in data[user_id]["Tasks"]:
         data[user_id]["Tasks"][task_id] = {"Questions": [], "TimeTaken": 0}
-
-    # Cumulate time taken for the task if provided
-    if time_taken is not None:
-        data[user_id]["Tasks"][task_id]["TimeTaken"] += time_taken
 
     question_found = False
     for question in data[user_id]["Tasks"][task_id]["Questions"]:
@@ -49,7 +45,27 @@ def update_feedback(user_id, task_id, question_id, response, attempts, time_take
             "Response": response,
             "Attempts": attempts
         })
+
     print(f"Updated data for user {user_id}: {data[user_id]}")
+    # Save the updated data
+    save_data(data)
+
+
+def update_time_taken(user_id, task_id, time_taken):
+    data = load_data()
+
+    # Ensure the user exists
+    if user_id not in data:
+        data[user_id] = {"Tasks": {}}
+
+    # Ensure the task exists for the user
+    if task_id not in data[user_id]["Tasks"]:
+        data[user_id]["Tasks"][task_id] = {"Questions": [], "TimeTaken": 0}
+
+    # Cumulate time taken for the task
+    data[user_id]["Tasks"][task_id]["TimeTaken"] += time_taken
+
+    print(f"Updated time for user {user_id} for {task_id}")
     # Save the updated data
     save_data(data)
 
