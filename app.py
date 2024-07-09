@@ -6,12 +6,14 @@ import io
 import re
 from tasks import tasks
 from deepdive import deepdive_questions
+import LA_manager
 
 app = Flask(__name__)
 openai.api_key = '***REMOVED***'  
 
 # Speicher
 generated_feedback = {}
+
 
 def extract_number_from_code(user_code):
     match = re.search(r'Zahl\s*=\s*(\d+)', user_code)
@@ -120,15 +122,23 @@ def check_solution():
     solution = data['solution']
     is_correct = check_code(task_id, solution)
     feedback = get_feedback(task_id, solution)
+
+    # Use LA_manager to increment submission count
+    LA_manager.update_feedback("test_user", task_id, 0, is_correct, 1, 10)
+
+
     return jsonify(correct=is_correct, feedback=feedback)
 
 @app.route('/check-deep-dive-answer', methods=['POST'])
 def check_deep_dive_answer():
+    global is_correct
     data = request.get_json()
     task_id = data['task_id']
     question_number = data['question_index']
     user_answer = data['answer']
-    
+
+    print(question_number)
+
     question_data = generated_feedback[task_id][question_number]
     correct_answer = question_data.get('correct_answer')
     question_type = question_data['type']
@@ -149,7 +159,9 @@ def check_deep_dive_answer():
         correct_answers = set(question_data['correct_answer'])
         user_answers = set(user_answer)
         is_correct = user_answers == correct_answers
-    
+
+    # Use LA_manager to increment submission count
+    LA_manager.update_feedback("test_user", task_id, question_number+1, is_correct, 1, 10)
     return jsonify(correct=is_correct)
 
 @app.route('/task-details/<task_id>', methods=['GET'])

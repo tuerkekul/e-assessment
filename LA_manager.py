@@ -26,19 +26,21 @@ def update_feedback(user_id, task_id, question_id, response, attempts, time_take
 
     # Ensure the task exists for the user
     if task_id not in data[user_id]["Tasks"]:
-        data[user_id]["Tasks"][task_id] = {"Questions": []}
+        data[user_id]["Tasks"][task_id] = {"Questions": [], "TimeTaken": 0}
 
-    # Update the task's time taken if provided
+    # Cumulate time taken for the task if provided
     if time_taken is not None:
-        data[user_id]["Tasks"][task_id]["TimeTaken"] = time_taken
+        data[user_id]["Tasks"][task_id]["TimeTaken"] += time_taken
 
-    # Find the question or add it if not found
     question_found = False
     for question in data[user_id]["Tasks"][task_id]["Questions"]:
         if question["QuestionID"] == question_id:
-            question["Response"] = response
-            question["Attempts"] = attempts
             question_found = True
+            # Cumulate attempts
+            question["Attempts"] += attempts
+            # Update response if new response is true
+            if not question["Response"]:
+                question["Response"] = response
             break
 
     if not question_found:
@@ -47,6 +49,7 @@ def update_feedback(user_id, task_id, question_id, response, attempts, time_take
             "Response": response,
             "Attempts": attempts
         })
-
+    print(f"Updated data for user {user_id}: {data[user_id]}")
     # Save the updated data
     save_data(data)
+
