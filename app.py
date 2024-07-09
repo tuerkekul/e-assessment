@@ -152,6 +152,14 @@ def check_deep_dive_answer():
     
     return jsonify(correct=is_correct)
 
+@app.route('/task-details/<task_id>', methods=['GET'])
+def get_task_details(task_id):
+    task = tasks.get(task_id)
+    if task:
+        return jsonify(description=task['description'], solution=task['solution'])
+    else:
+        return jsonify(description="Aufgabe nicht gefunden", solution=""), 404
+
 @app.route('/run-code', methods=['POST'])
 def run_code(data=None):
     if data is None:

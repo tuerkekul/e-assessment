@@ -1,4 +1,22 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // Fetch the task details and solution
+    const taskId = document.getElementById('task-id').value;
+
+    fetch(`/task-details/${taskId}`)
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('task-description').textContent = data.description;
+
+            const solutionEditor = CodeMirror.fromTextArea(document.getElementById('task-solution'), {
+                lineNumbers: true,
+                mode: 'python',
+                theme: 'monokai',
+                readOnly: true // Set the editor to read-only
+            });
+            solutionEditor.setValue(data.solution);
+        });
+
+    // Handle radio button deselection
     document.querySelectorAll('.form-check-input[type="radio"]').forEach(function (radio) {
         radio.addEventListener('mousedown', function (event) {
             if (radio.checked) {
@@ -16,6 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Handle question submission
     document.querySelectorAll('.question-container').forEach(function (container, index) {
         container.querySelector('button').addEventListener('click', function () {
             submitAnswer(index);

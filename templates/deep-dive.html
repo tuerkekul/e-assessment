@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,9 +10,21 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.6/theme/monokai.min.css">
     <link rel="stylesheet" href="/static/css/styles.css">
 </head>
+
 <body class="dark-mode">
     <div class="container mt-5 dark-mode">
-        <h1 class="text-center dark-mode">Deep Dive Fragen</h1>
+        <h1 class="text-center dark-mode">Deep Dive</h1>
+
+        <!-- Aufgabenstellung und Lösung -->
+        <div class="code-container my-4 dark-mode">
+            <h4 class="dark-mode">Aufgabenstellung</h4>
+            <p id="task-description" class="dark-mode"></p>
+            <h4 class="dark-mode">Lösungsvorschlag</h4>
+            <textarea id="task-solution" class="form-control dark-mode" readonly></textarea>
+        </div>
+
+        <!-- Fragen -->
+        <h4 class="dark-mode">Deep Dive Fragen</h4>
         {% for question in questions %}
         <div class="question-container my-4 dark-mode">
             <p class="dark-mode">Frage {{ loop.index }}: {{ question.question }}</p>
@@ -48,7 +61,10 @@
         {% endfor %}
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.6/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.6/mode/python/python.min.js"></script>
     <script src="/static/js/deep-dive.js"></script>
     <input type="hidden" id="task-id" value="{{ task_id }}">
 </body>
+
 </html>
