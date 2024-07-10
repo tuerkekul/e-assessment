@@ -133,56 +133,58 @@ def deep_dive():
     return render_template('deep-dive.html', questions=questions, task_id=task_id)
 
 
-@app.route('/check-solution', methods=['POST'])
-def check_solution():
-    data = request.get_json()
-    task_id = data['task_id']
-    solution = data['solution']
-    is_correct = check_code(task_id, solution)
-    feedback = get_feedback(task_id, solution)
-
-    # Use LA_manager to increment submission count
-    LA_manager.update_feedback("test_user", task_id, 0, is_correct, 1)
-
-    return jsonify(correct=is_correct, feedback=feedback)
-
 @app.route('/check-deep-dive-answer', methods=['POST'])
 def check_deep_dive_answer():
-    global is_correct
     data = request.get_json()
     task_id = data['task_id']
     question_number = data['question_index']
     user_answer = data['answer']
 
-    print(question_number)
-
     question_data = generated_feedback[task_id][question_number]
-    correct_answer = question_data.get('correct_answer')
+    correct_answers = question_data.get('answers')
     question_type = question_data['type']
+
+    print("Debug: Task ID:", task_id)
+    print("Debug: Question Number:", question_number)
+    print("Debug: User Answer:", user_answer)
+    print("Debug: Correct Answers:", correct_answers)
 
     if question_type == "freitext":
         response = openai.ChatCompletion.create(
-            model="gpt-4o",
+            model="gpt-4",
             messages=[
                 {"role": "system", "content": "You are a helpful assistant."},
-                {"role": "user",
-                 "content": f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answer}\nRespond with 'Correct' or 'Incorrect'."}
+                {"role": "user", "content": f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answers}\nRespond with 'Correct' or 'Incorrect'."}
             ]
         )
         is_correct = response['choices'][0]['message']['content'].strip() == "Correct"
     elif question_type == "single_choice":
-        is_correct = user_answer == correct_answer
+        is_correct = user_answer == correct_answers
     elif question_type == "multiple_choice":
-        # Multiple-Choice: Überprüfen, ob ausschließlich alle richtigen Antworten gewählt wurden
-        correct_answers = set(question_data['correct_answer'])
-        user_answers = set(user_answer)
-        is_correct = user_answers == correct_answers
+        correct_answer_set = set(correct_answers)
+        user_answer_set = set(user_answer)
+        is_correct = user_answer_set == correct_answer_set
     elif question_type == "cloze":
-        is_correct = all(user_answer.get(key) == correct_answer.get(key) for key in correct_answer)    
+        is_correct = True
+        for key, user_val in user_answer.items():
+            key_without_braces = key.replace("{", "").replace("}", "")
+            if key_without_braces in correct_answers:
+                if user_val not in correct_answers[key_without_braces]:
+                    is_correct = False
+                    print(f"Debug: User value '{user_val}' is not in correct answers for key '{key_without_braces}'")
+                    break
+            else:
+                is_correct = False
+                print(f"Debug: Key '{key_without_braces}' not found in correct answers")
+                break
 
     # Use LA_manager to increment submission count
     LA_manager.update_feedback("test_user", task_id, question_number + 1, is_correct, 1)
     return jsonify(correct=is_correct)
+
+
+
+
 
 
 @app.route('/task-details/<task_id>', methods=['GET'])

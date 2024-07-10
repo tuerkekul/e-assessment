@@ -64,6 +64,13 @@ function submitAnswer(index) {
                 answer.push(option.value);
             }
         });
+    } else if (questionContainer.querySelector('input[type="text"]')) {
+        // Handle cloze questions
+        answer = {};
+        const inputs = questionContainer.querySelectorAll('input[type="text"]');
+        inputs.forEach(input => {
+            answer[input.name] = input.value;
+        });
     } else {
         // Handle free text questions
         answer = questionContainer.querySelector('input[type="text"]').value;
@@ -85,7 +92,8 @@ function submitAnswer(index) {
     .then(response => response.json())
     .then(data => {
         feedback.textContent = data.correct ? 'Richtig!' : 'Falsch, probiere es erneut!';
-        if (!data.correct) {
+        // Don't reset the inputs if the answer is incorrect
+        if (data.correct) {
             resetSelection(questionContainer);
         }
     })
@@ -108,8 +116,8 @@ function resetSelection(questionContainer) {
     });
 
     // Reset text input
-    const textInput = questionContainer.querySelector('input[type="text"]');
-    if (textInput) {
-        textInput.value = '';
-    }
+    const textInputs = questionContainer.querySelectorAll('input[type="text"]');
+    textInputs.forEach(input => {
+        input.value = '';
+    });
 }
