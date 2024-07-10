@@ -153,11 +153,12 @@ def check_deep_dive_answer():
 
     question_data = generated_feedback[task_id][question_number]
     correct_answers = question_data.get('answers')
+    correct_answer = question_data.get('correct_answer')
     question_type = question_data['type']
 
     if question_type == "freitext":
         response = openai.ChatCompletion.create(
-            model="gpt-4o",
+            model="gpt-4",
             messages=[
                 {"role": "system", "content": "You are a helpful assistant."},
                 {"role": "user", "content": f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answers}\nRespond with 'Correct' or 'Incorrect'."}
@@ -165,7 +166,7 @@ def check_deep_dive_answer():
         )
         is_correct = response['choices'][0]['message']['content'].strip() == "Correct"
     elif question_type == "single_choice":
-        is_correct = user_answer == correct_answers
+        is_correct = user_answer == correct_answer
     elif question_type == "multiple_choice":
         correct_answer_set = set(correct_answers)
         user_answer_set = set(user_answer)
@@ -186,6 +187,7 @@ def check_deep_dive_answer():
     LA_manager.update_feedback("test_user", task_id, question_number + 1, is_correct, 1)
 
     return jsonify(correct=is_correct, correct_answers=correct_answers)
+
 
 
 @app.route('/task-details/<task_id>', methods=['GET'])
