@@ -103,10 +103,20 @@ def generate_feedback_questions(task_id):
             generated_questions.append({
                 "question": question_text,
                 "type": question["type"],
-                "answer": question["answer"]
+                "answer": question["answer"]        
             })
+        elif question["type"] == "cloze":
+            generated_questions.append({
+                "question": question_text,
+                "type": question["type"],
+                "answers": question["answers"]
+            })    
     generated_feedback[task_id] = generated_questions  # Speichern der generierten Fragen und Antworten
     return generated_questions
+
+def update_feedback(user, task_id, question_index, is_correct, score, max_score):
+    # Beispielhafte Logik der Funktion
+    print(f"Update Feedback: User: {user}, Task ID: {task_id}, Question Index: {question_index}, Is Correct: {is_correct}, Score: {score}, Max Score: {max_score}")
 
 
 @app.route('/')
@@ -132,7 +142,7 @@ def check_solution():
     feedback = get_feedback(task_id, solution)
 
     # Use LA_manager to increment submission count
-    LA_manager.update_feedback("test_user", task_id, 0, is_correct, 1, 10)
+    LA_manager.update_feedback("test_user", task_id, 0, is_correct, 1)
 
     return jsonify(correct=is_correct, feedback=feedback)
 
@@ -167,9 +177,11 @@ def check_deep_dive_answer():
         correct_answers = set(question_data['correct_answer'])
         user_answers = set(user_answer)
         is_correct = user_answers == correct_answers
+    elif question_type == "cloze":
+        is_correct = all(user_answer.get(key) == correct_answer.get(key) for key in correct_answer)    
 
     # Use LA_manager to increment submission count
-    LA_manager.update_feedback("test_user", task_id, question_number + 1, is_correct, 1, 10)
+    LA_manager.update_feedback("test_user", task_id, question_number + 1, is_correct, 1)
     return jsonify(correct=is_correct)
 
 

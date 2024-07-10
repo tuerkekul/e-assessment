@@ -35,11 +35,11 @@ deepdive_questions = {
                 }
             },
             {
-                "template": "Was passiert, wenn in der ersten if Abfrage ({V1} % 2 == 1) und in der elif Abfrage ({V1} % 2 == 0) steht?",
+                "template": "Angenommen, {V1} in deiner Lösung ist 2. Was passiert, wenn in der ersten if Abfrage (2 % 2 == 1) und in der elif Abfrage (2 % 2 == 0) steht?",
                 "type": "freitext",
                 "answer": "Der Code bleibt funktional gleich, da die Bedingungen lediglich vertauscht werden. if prüft auf ungerade Zahlen und elif auf gerade Zahlen.",
                 "variables": {
-                    "V1": ["Zahl", "Nummer", "Wert"]
+                    "V1": ["die Zahl", "die Nummer", " der Wert"]
                 }
             },
             {
@@ -74,6 +74,15 @@ deepdive_questions = {
                     ]
                 }
             },
+            {
+            "template": "Fülle die Lücken im folgenden Text aus, um den Ablauf des Codes zu erklären: Der Code prüft, ob {V1} gerade oder ungerade ist. Wenn die {V1} durch {V2} ohne Rest teilbar ist, wird sie als gerade Zahl erkannt. Andernfalls wird sie als {V3} erkannt.",
+                "type": "cloze",
+                "answers": {
+                    "V1": ["die eingegebene Zahl", "die eingegebene Nummer", "der eingegebene Wert"],
+                    "V2": ["2", "zwei"],
+                    "V3": ["ungerade", "nicht gerade"]
+                }
+            }
             # Weitere Feedbackfragen
         ]
     },
@@ -144,6 +153,14 @@ deepdive_questions = {
                     ]
                 }
             },
+            {
+                "template": "Fülle die Lücken im folgenden Text aus: Der Code verwendet eine Listenverständnis, um nur die {V1} Zahlen aus der Liste zahlen zu filtern und sie in der Liste gerade_zahlen zu speichern. Dies wird erreicht, indem überprüft wird, ob eine Zahl durch {V2} teilbar ist.",
+                "type": "cloze",
+                "answers": {
+                    "V1": ["geraden", "ungeraden"],
+                    "V2": ["2", "zwei"]
+                }
+            }
             # Weitere Feedbackfragen
         ]
     },
@@ -183,8 +200,13 @@ deepdive_questions = {
             },
             {
                 "template": "Was passiert, wenn `range(1, 101)` anstelle von `range(1, 100)` verwendet wird?",
-                "type": "freitext",
-                "answer": "Die Summe wird korrekt berechnet, da `range(1, 101)` die Zahlen von 1 bis 100 umfasst."
+                "type": "multiple_choice",
+                "correct_answer": "Die Summe wird korrekt berechnet, da `range(1, 101)` die Zahlen von 1 bis 100 umfasst.",
+                "wrong_answers": [
+                    "Die Summe wird nicht korrekt berechnet, da `range(1, 101)` die Zahlen von 1 bis 101 umfasst.",
+                    "Der Code wird einen Fehler werfen, weil `range(1, 101)` eine ungültige Syntax ist.",
+                    "Die Summe wird korrekt berechnet, da `range(1, 100)` die Zahlen von 1 bis 99 umfasst."
+                ]
             },
             {
                 "template": "Wie könnte man die Aufgabe mit einer List Comprehension lösen?",
@@ -218,6 +240,16 @@ deepdive_questions = {
                     ]
                 }
             },
+            {
+                "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Summe der Zahlen berechnet: Der Code verwendet eine Schleife, die von {V1} bis {V2} läuft. Innerhalb der Schleife wird jede Zahl zur Variablen {V3} addiert. Am Ende enthält die Variable {V3} die Summe aller Zahlen von {V1} bis {V4}.",
+                "type": "cloze",
+                "answers": {
+                    "V1": ["1", "eins"],
+                    "V2": ["100", "einhundert"],
+                    "V3": ["summe", "total"],
+                    "V4": ["100", "einhundert"]
+                }
+            }
             # Weitere Feedbackfragen
         ]
     },
@@ -226,11 +258,11 @@ deepdive_questions = {
             {
                 "template": "Was macht die `split` Funktion in Python?",
                 "type": "single_choice",
-                "correct_answer": "Trennt einen String in eine Liste von Teilstrings basierend auf einem Trennzeichen.",
+                "correct_answer": "{V1}",
                 "wrong_answers": [
-                    "Fügt mehrere Strings zu einem zusammen.",
-                    "Sortiert die Wörter in einem String.",
-                    "Entfernt ein bestimmtes Zeichen aus einem String."
+                    "{V2}",
+                    "{V3}",
+                    "{V4}"
                 ],
                 "variables": {
                     "V1": [
@@ -252,6 +284,38 @@ deepdive_questions = {
                         "Entfernt ein bestimmtes Zeichen aus einem String.",
                         "Löscht ein bestimmtes Zeichen aus einem String.",
                         "Entfernt alle Instanzen eines Zeichens aus einem String."
+                    ]
+                }
+            },
+            {
+                "template": "Was passiert, wenn `text.split(' ')` anstelle von `text.split()` verwendet wird?",
+                "type": "multiple_choice",
+                "correct_answer": "{V1}",
+                "wrong_answers": [
+                    "{V2}",
+                    "{V3}",
+                    "{V4}"
+                ],
+                "variables": {
+                    "V1": [
+                        "Die Funktionalität bleibt gleich, da der Standardwert von `split` ein Leerzeichen ist.",
+                        "Die Funktionalität bleibt gleich, da `split` standardmäßig nach Leerzeichen trennt.",
+                        "Es gibt keinen Unterschied, da `split()` standardmäßig nach Leerzeichen trennt."
+                    ],
+                    "V2": [
+                        "Der String wird in einzelne Zeichen aufgeteilt.",
+                        "Der String wird in einzelne Buchstaben aufgeteilt.",
+                        "Der String wird in einzelne Symbole aufgeteilt."
+                    ],
+                    "V3": [
+                        "Der String wird in ganze Sätze aufgeteilt.",
+                        "Der String wird in Absätze aufgeteilt.",
+                        "Der String wird in Textblöcke aufgeteilt."
+                    ],
+                    "V4": [
+                        "Der String wird in einzelne Wörter aufgeteilt.",
+                        "Der String wird in Begriffe aufgeteilt.",
+                        "Der String wird in Teile aufgeteilt."
                     ]
                 }
             },
@@ -292,6 +356,14 @@ deepdive_questions = {
                     ]
                 }
             },
+            {
+                "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Anzahl der Wörter berechnet: Der Code verwendet die `split`-Funktion, um den String in {V1} zu teilen. Anschließend wird die Länge der resultierenden Liste mit `len()` berechnet, um die {V2} zu ermitteln.",
+                "type": "cloze",
+                "answers": {
+                    "V1": ["Wörter", "Teile"],
+                    "V2": ["Anzahl der Wörter", "Anzahl der Teile"]
+                }
+            }
             # Weitere Feedbackfragen
         ]
     },
@@ -309,8 +381,7 @@ deepdive_questions = {
                 "variables": {
                     "V1": [
                         "Eine Zahlenfolge, bei der jede Zahl die Summe der beiden vorhergehenden ist.",
-                        "Eine Zahlenfolge, bei der jede Zahl die Summe der letzten drei Zahlen ist.",
-                        "Eine Zahlenfolge, bei der jede Zahl die Summe der vorhergehenden und der nächsten Zahl ist."
+                        "Eine Zahlenfolge, bei der jede Zahl die Summe der letzten zwei Zahlen ist.",
                     ],
                     "V2": [
                         "Eine Zahlenfolge, bei der jede Zahl das Produkt der beiden vorhergehenden ist.",
@@ -342,30 +413,43 @@ deepdive_questions = {
             {
                 "template": "In welchem Fall könnte die Fibonacci-Folge endlos weitergehen?",
                 "type": "multiple_choice",
-                "correct_answer": "d) Sowohl b als auch c sind korrekt.",
+                "correct_answer": "{V1}",
                 "wrong_answers": [
-                    "a) {V1}",
-                    "b) {V2}",
-                    "c) {V3}"
+                    "{V2}",
+                    "{V3}",
+                    "{V4}"
                 ],
                 "variables": {
                     "V1": [
+                        "Wenn keine Begrenzung für `n` gesetzt wird."
+                    ],
+                    "V2": [
                         "Wenn `n` negativ ist.",
                         "Wenn `n` null ist.",
                         "Wenn `n` eins ist."
-                    ],
-                    "V2": [
-                        "Wenn keine Begrenzung für `n` gesetzt wird.",
-                        "Wenn `n` unendlich ist.",
-                        "Wenn `n` nicht gesetzt wird."
                     ],
                     "V3": [
                         "Wenn `n` auf einen sehr hohen Wert gesetzt wird.",
                         "Wenn `n` auf einen sehr kleinen Wert gesetzt wird.",
                         "Wenn `n` auf null gesetzt wird."
+                    ],
+                    "V4": [
+                        "Wenn `n` unendlich ist.",
+                        "Wenn `n` nicht gesetzt wird.",
+                        "Wenn `n` ein beliebiger Wert ist."
                     ]
                 }
             },
+            {
+                "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Fibonacci-Folge berechnet: Der Code startet mit den Zahlen {V1} und {V2}. Für jedes weitere Element der Sequenz wird die Summe der beiden vorhergehenden Zahlen berechnet, was durch den Ausdruck {V3} + {V4} erreicht wird.",
+                "type": "cloze",
+                "answers": {
+                    "V1": ["0", "null"],
+                    "V2": ["1", "eins"],
+                    "V3": ["fibonacci[i-1]", "fibonacci[i-1]"],
+                    "V4": ["fibonacci[i-2]", "fibonacci[i-2]"]
+                }
+            }
             # Weitere Feedbackfragen
         ]
     },
