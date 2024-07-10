@@ -144,14 +144,9 @@ def check_deep_dive_answer():
     correct_answers = question_data.get('answers')
     question_type = question_data['type']
 
-    print("Debug: Task ID:", task_id)
-    print("Debug: Question Number:", question_number)
-    print("Debug: User Answer:", user_answer)
-    print("Debug: Correct Answers:", correct_answers)
-
     if question_type == "freitext":
         response = openai.ChatCompletion.create(
-            model="gpt-4",
+            model="gpt-4o",
             messages=[
                 {"role": "system", "content": "You are a helpful assistant."},
                 {"role": "user", "content": f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answers}\nRespond with 'Correct' or 'Incorrect'."}
@@ -171,20 +166,15 @@ def check_deep_dive_answer():
             if key_without_braces in correct_answers:
                 if user_val not in correct_answers[key_without_braces]:
                     is_correct = False
-                    print(f"Debug: User value '{user_val}' is not in correct answers for key '{key_without_braces}'")
                     break
             else:
                 is_correct = False
-                print(f"Debug: Key '{key_without_braces}' not found in correct answers")
                 break
 
     # Use LA_manager to increment submission count
     LA_manager.update_feedback("test_user", task_id, question_number + 1, is_correct, 1)
-    return jsonify(correct=is_correct)
 
-
-
-
+    return jsonify(correct=is_correct, correct_answers=correct_answers)
 
 
 @app.route('/task-details/<task_id>', methods=['GET'])

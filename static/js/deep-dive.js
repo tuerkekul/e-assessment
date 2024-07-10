@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-    // Fetch the task details and solution
     const taskId = document.getElementById('task-id').value;
 
     fetch(`/task-details/${taskId}`)
@@ -11,12 +10,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 lineNumbers: true,
                 mode: 'python',
                 theme: 'monokai',
-                readOnly: true // Set the editor to read-only
+                readOnly: true
             });
             solutionEditor.setValue(data.solution);
         });
 
-    // Handle radio button deselection
     document.querySelectorAll('.form-check-input[type="radio"]').forEach(function (radio) {
         radio.addEventListener('mousedown', function (event) {
             if (radio.checked) {
@@ -29,12 +27,11 @@ document.addEventListener('DOMContentLoaded', function () {
         radio.addEventListener('click', function (event) {
             if (radio.wasChecked) {
                 radio.checked = false;
-                radio.wasChecked = false; // Reset the state
+                radio.wasChecked = false;
             }
         });
     });
 
-    // Handle question submission
     document.querySelectorAll('.question-container').forEach(function (container, index) {
         container.querySelector('button').addEventListener('click', function () {
             submitAnswer(index);
@@ -48,7 +45,6 @@ function submitAnswer(index) {
     const feedback = document.getElementById(`feedback${index + 1}`);
     
     if (questionContainer.querySelector('.form-check-input[type="radio"]')) {
-        // Handle single choice questions
         const options = questionContainer.querySelectorAll('.form-check-input[type="radio"]');
         options.forEach(option => {
             if (option.checked) {
@@ -56,7 +52,6 @@ function submitAnswer(index) {
             }
         });
     } else if (questionContainer.querySelector('.form-check-input[type="checkbox"]')) {
-        // Handle multiple choice questions
         answer = [];
         const options = questionContainer.querySelectorAll('.form-check-input[type="checkbox"]');
         options.forEach(option => {
@@ -65,14 +60,12 @@ function submitAnswer(index) {
             }
         });
     } else if (questionContainer.querySelector('input[type="text"]')) {
-        // Handle cloze questions
         answer = {};
         const inputs = questionContainer.querySelectorAll('input[type="text"]');
         inputs.forEach(input => {
             answer[input.name] = input.value;
         });
     } else {
-        // Handle free text questions
         answer = questionContainer.querySelector('input[type="text"]').value;
     }
 
@@ -92,9 +85,18 @@ function submitAnswer(index) {
     .then(response => response.json())
     .then(data => {
         feedback.textContent = data.correct ? 'Richtig!' : 'Falsch, probiere es erneut!';
-        // Don't reset the inputs if the answer is incorrect
-        if (data.correct) {
-            resetSelection(questionContainer);
+        
+        if (questionContainer.querySelector('input[type="text"]')) {
+            const inputs = questionContainer.querySelectorAll('input[type="text"]');
+            inputs.forEach(input => {
+                const key = input.name.replace(/[{}]/g, '');
+                const correctAnswers = data.correct_answers[key];
+                if (correctAnswers.includes(input.value)) {
+                    input.style.borderColor = 'green';
+                } else {
+                    input.style.borderColor = 'red';
+                }
+            });
         }
     })
     .catch((error) => {
@@ -103,21 +105,19 @@ function submitAnswer(index) {
 }
 
 function resetSelection(questionContainer) {
-    // Reset radio buttons
     const radioOptions = questionContainer.querySelectorAll('.form-check-input[type="radio"]');
     radioOptions.forEach(option => {
         option.checked = false;
     });
 
-    // Reset checkboxes
     const checkboxOptions = questionContainer.querySelectorAll('.form-check-input[type="checkbox"]');
     checkboxOptions.forEach(option => {
         option.checked = false;
     });
 
-    // Reset text input
     const textInputs = questionContainer.querySelectorAll('input[type="text"]');
     textInputs.forEach(input => {
         input.value = '';
+        input.style.borderColor = '';
     });
 }
