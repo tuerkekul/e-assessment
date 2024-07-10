@@ -39,7 +39,7 @@ deepdive_questions = {
                 "type": "freitext",
                 "answer": "Der Code bleibt funktional gleich, da die Bedingungen lediglich vertauscht werden. if prüft auf ungerade Zahlen und elif auf gerade Zahlen.",
                 "variables": {
-                    "V1": ["die Zahl", "die Nummer", " der Wert"]
+                    "V1": ["die Zahl", "die Nummer", "der Wert"]
                 }
             },
             {
@@ -49,7 +49,7 @@ deepdive_questions = {
             },
             {
                 "template": "In welchem Fall könnte der Fehler 'Fehler! Hast du eine Zahl eingegeben?' ausgegeben werden?",
-                "type": "multiple_choice",
+                "type": "single_choice",
                 "correct_answer": "d) Sowohl a als auch b sind korrekt.",
                 "wrong_answers": [
                     "a) {V1}",
@@ -75,7 +75,7 @@ deepdive_questions = {
                 }
             },
             {
-            "template": "Fülle die Lücken im folgenden Text aus, um den Ablauf des Codes zu erklären: Der Code prüft, ob {V1} gerade oder ungerade ist. Wenn die {V1} durch {V2} ohne Rest teilbar ist, wird sie als gerade Zahl erkannt. Andernfalls wird sie als {V3} erkannt.",
+                "template": "Fülle die Lücken im folgenden Text aus, um den Ablauf des Codes zu erklären: Der Code prüft, ob {V1} gerade oder ungerade ist. Wenn die {V1} durch {V2} ohne Rest teilbar ist, wird sie als gerade Zahl erkannt. Andernfalls wird sie als {V3} erkannt.",
                 "type": "cloze",
                 "answers": {
                     "V1": ["die eingegebene Zahl", "die eingegebene Nummer", "der eingegebene Wert"],
@@ -83,7 +83,7 @@ deepdive_questions = {
                     "V3": ["ungerade", "nicht gerade"]
                 }
             }
-            # Weitere Feedbackfragen
+            # Weitere Feedbackfragen können hier hinzugefügt werden
         ]
     },
     "task2": {
@@ -129,39 +129,43 @@ deepdive_questions = {
             {
                 "template": "In welchem Fall könnte die Liste `gerade_zahlen` leer sein?",
                 "type": "multiple_choice",
-                "correct_answer": "d) Sowohl a als auch b sind korrekt.",
+                "correct_answer": "{V2}, {V4}",
                 "wrong_answers": [
                     "a) {V1}",
-                    "b) {V2}",
                     "c) {V3}"
                 ],
                 "variables": {
                     "V1": [
-                        "Wenn alle Zahlen in `zahlen` ungerade sind.",
+                        "Wenn `zahlen` nur eine Zahl enthält.",
                         "Wenn alle Zahlen in `zahlen` größer als 10 sind.",
                         "Wenn alle Zahlen in `zahlen` negativ sind."
                     ],
                     "V2": [
                         "Wenn `zahlen` leer ist.",
-                        "Wenn `zahlen` nur eine Zahl enthält.",
+                        "Wenn alle Zahlen in `zahlen` ungerade sind.",
                         "Wenn `zahlen` nicht definiert ist."
                     ],
                     "V3": [
                         "Wenn alle Zahlen in `zahlen` gerade sind.",
                         "Wenn `zahlen` nur durch 3 teilbare Zahlen enthält.",
                         "Wenn `zahlen` nur durch 5 teilbare Zahlen enthält."
+                    ],
+                    "V4": [
+                        "Wenn alle Zahlen in `zahlen` Primzahlen sind und keine dieser Primzahlen 2 ist.",
+                        "Wenn alle Zahlen in `zahlen` durch 7 teilbar sind und keine davon gerade ist.",
+                        "Wenn alle Zahlen in `zahlen` von einer anderen Liste stammen, die nur ungerade Zahlen enthält."
                     ]
                 }
             },
             {
-                "template": "Fülle die Lücken im folgenden Text aus: Der Code verwendet eine Listenverständnis, um nur die {V1} Zahlen aus der Liste zahlen zu filtern und sie in der Liste gerade_zahlen zu speichern. Dies wird erreicht, indem überprüft wird, ob eine Zahl durch {V2} teilbar ist.",
+                "template": "Fülle die Lücken im folgenden Text aus: Der Code verwendet eine Listenverständnis, um nur die {V1} Zahlen aus der Liste `zahlen` zu filtern und sie in der Liste `gerade_zahlen` zu speichern. Dies wird erreicht, indem überprüft wird, ob eine Zahl durch {V2} teilbar ist.",
                 "type": "cloze",
                 "answers": {
                     "V1": ["geraden", "ungeraden"],
                     "V2": ["2", "zwei"]
                 }
             }
-            # Weitere Feedbackfragen
+            # Weitere Feedbackfragen können hier hinzugefügt werden
         ]
     },
     "task3": {
@@ -200,12 +204,12 @@ deepdive_questions = {
             },
             {
                 "template": "Was passiert, wenn `range(1, 101)` anstelle von `range(1, 100)` verwendet wird?",
-                "type": "multiple_choice",
-                "correct_answer": "Die Summe wird korrekt berechnet, da `range(1, 101)` die Zahlen von 1 bis 100 umfasst.",
+                "type": "single_choice",
+                "correct_answer": "c) Die Summe wird korrekt berechnet, da `range(1, 101)` die Zahlen von 1 bis 100 umfasst.",
                 "wrong_answers": [
-                    "Die Summe wird nicht korrekt berechnet, da `range(1, 101)` die Zahlen von 1 bis 101 umfasst.",
-                    "Der Code wird einen Fehler werfen, weil `range(1, 101)` eine ungültige Syntax ist.",
-                    "Die Summe wird korrekt berechnet, da `range(1, 100)` die Zahlen von 1 bis 99 umfasst."
+                    "a) Die Summe wird nicht korrekt berechnet, da `range(1, 101)` die Zahlen von 1 bis 101 umfasst.",
+                    "b) Der Code wird einen Fehler werfen, weil `range(1, 101)` eine ungültige Syntax ist.",
+                    "d) Die Summe wird korrekt berechnet, da `range(1, 100)` die Zahlen von 1 bis 99 umfasst."
                 ]
             },
             {
@@ -215,7 +219,7 @@ deepdive_questions = {
             },
             {
                 "template": "In welchem Fall könnte die Variable `summe` 0 bleiben?",
-                "type": "multiple_choice",
+                "type": "single_choice",
                 "correct_answer": "d) Sowohl a als auch b sind korrekt.",
                 "wrong_answers": [
                     "a) {V1}",
@@ -226,17 +230,18 @@ deepdive_questions = {
                     "V1": [
                         "Wenn der Startwert der `range` Funktion größer ist als der Endwert.",
                         "Wenn die `range` Funktion falsch verwendet wird.",
-                        "Wenn die `range` Funktion negative Werte enthält."
+                        "Wenn keine Schleife verwendet wird.",
+                        
                     ],
                     "V2": [
                         "Wenn `range(0, 0)` verwendet wird.",
-                        "Wenn die `range` Funktion nur einen Wert enthält.",
+                        "Wenn die Schleife nicht korrekt iteriert.",
                         "Wenn die `range` Funktion keine Werte enthält."
                     ],
                     "V3": [
-                        "Wenn keine Schleife verwendet wird.",
-                        "Wenn die Schleife nicht korrekt iteriert.",
-                        "Wenn die Schleife keine Werte hinzufügt."
+                        "Wenn die `range` Funktion negative Werte enthält.",
+                        "Wenn die `range` Funktion nur einen Wert enthält.",
+                        "Wenn die range Funktion positive Werte enthält."
                     ]
                 }
             },
@@ -250,7 +255,7 @@ deepdive_questions = {
                     "V4": ["100", "einhundert"]
                 }
             }
-            # Weitere Feedbackfragen
+            # Weitere Feedbackfragen können hier hinzugefügt werden
         ]
     },
     "task4": {
@@ -289,12 +294,12 @@ deepdive_questions = {
             },
             {
                 "template": "Was passiert, wenn `text.split(' ')` anstelle von `text.split()` verwendet wird?",
-                "type": "multiple_choice",
-                "correct_answer": "{V1}",
+                "type": "single_choice",
+                "correct_answer": "{V4}",
                 "wrong_answers": [
+                    "{V1}",
                     "{V2}",
-                    "{V3}",
-                    "{V4}"
+                    "{V3}"
                 ],
                 "variables": {
                     "V1": [
@@ -320,11 +325,6 @@ deepdive_questions = {
                 }
             },
             {
-                "template": "Was passiert, wenn `text.split(' ')` anstelle von `text.split()` verwendet wird?",
-                "type": "freitext",
-                "answer": "Die Funktionalität bleibt gleich, da der Standardwert von `split` ein Leerzeichen ist."
-            },
-            {
                 "template": "Wie könnte man die Anzahl der Wörter ohne die `split` Methode zählen?",
                 "type": "freitext",
                 "answer": "anzahl_woerter = 0\nin_wort = False\nfor char in text:\n    if char.isspace():\n        in_wort = False\n    elif not in_wort:\n        in_wort = True\n        anzahl_woerter += 1\n\nprint(anzahl_woerter)"
@@ -332,17 +332,16 @@ deepdive_questions = {
             {
                 "template": "In welchem Fall könnte `anzahl_woerter` 1 sein, auch wenn der String mehrere Wörter enthält?",
                 "type": "multiple_choice",
-                "correct_answer": "d) Sowohl a als auch c sind korrekt.",
+                "correct_answer": "a) {V1}, d) {V4}",
                 "wrong_answers": [
-                    "a) {V1}",
                     "b) {V2}",
                     "c) {V3}"
                 ],
                 "variables": {
                     "V1": [
                         "Wenn der String keine Leerzeichen enthält.",
-                        "Wenn der String nur ein Wort enthält.",
-                        "Wenn der String aus nur einem Buchstaben besteht."
+                        "Wenn der String aus durch Kommata getrennten Wörtern besteht.",
+                        "Wenn der String keine Leerzeichen enthält, sondern andere Trennzeichen verwendet."
                     ],
                     "V2": [
                         "Wenn der String nur ein Wort enthält.",
@@ -350,9 +349,14 @@ deepdive_questions = {
                         "Wenn der String leer ist."
                     ],
                     "V3": [
+                        "Wenn der String aus Zahlen besteht.",
+                        "Wenn der String durch Leerzeichen getrennte Sonderzeichen enthält.",
+                        "Wenn der String durch Tabs getrennte Wörter enthält."
+                    ],
+                    "V4": [
                         "Wenn das Trennzeichen falsch gewählt ist.",
-                        "Wenn der String nur Zahlen enthält.",
-                        "Wenn der String nur Großbuchstaben enthält."
+                        "Wenn der String durch Semikolons getrennte Wörter enthält.",
+                        "Wenn der String durch Bindestriche getrennte Wörter enthält."
                     ]
                 }
             },
@@ -364,7 +368,7 @@ deepdive_questions = {
                     "V2": ["Anzahl der Wörter", "Anzahl der Teile"]
                 }
             }
-            # Weitere Feedbackfragen
+            # Weitere Feedbackfragen können hier hinzugefügt werden
         ]
     },
     "task5": {
@@ -381,7 +385,7 @@ deepdive_questions = {
                 "variables": {
                     "V1": [
                         "Eine Zahlenfolge, bei der jede Zahl die Summe der beiden vorhergehenden ist.",
-                        "Eine Zahlenfolge, bei der jede Zahl die Summe der letzten zwei Zahlen ist.",
+                        "Eine Zahlenfolge, bei der jede Zahl die Summe der letzten zwei Zahlen ist."
                     ],
                     "V2": [
                         "Eine Zahlenfolge, bei der jede Zahl das Produkt der beiden vorhergehenden ist.",
@@ -422,6 +426,8 @@ deepdive_questions = {
                 "variables": {
                     "V1": [
                         "Wenn keine Begrenzung für `n` gesetzt wird."
+                        "Wenn `n` unendlich ist.",
+                        "Wenn `n` nicht gesetzt wird."
                     ],
                     "V2": [
                         "Wenn `n` negativ ist.",
@@ -434,9 +440,9 @@ deepdive_questions = {
                         "Wenn `n` auf null gesetzt wird."
                     ],
                     "V4": [
-                        "Wenn `n` unendlich ist.",
-                        "Wenn `n` nicht gesetzt wird.",
-                        "Wenn `n` ein beliebiger Wert ist."
+                        "Wenn `n` ein beliebiger Wert ist.",
+                        "Wenn n eine gerade Zahl ist.",
+                        "Wenn n eine Primzahl ist."
                     ]
                 }
             },
@@ -450,7 +456,7 @@ deepdive_questions = {
                     "V4": ["fibonacci[i-2]", "fibonacci[i-2]"]
                 }
             }
-            # Weitere Feedbackfragen
+            # Weitere Feedbackfragen können hier hinzugefügt werden
         ]
-    },
+    }
 }

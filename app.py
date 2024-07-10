@@ -92,7 +92,6 @@ def generate_feedback_questions(task_id):
             correct_answer = replace_variables(question["correct_answer"], question.get("variables", {}))
             wrong_answers = [replace_variables(ans, question.get("variables", {})) for ans in question["wrong_answers"]]
             all_answers = wrong_answers + [correct_answer]
-            random.shuffle(all_answers)
             generated_questions.append({
                 "question": question_text,
                 "type": question["type"],
