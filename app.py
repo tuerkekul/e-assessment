@@ -131,6 +131,18 @@ def deep_dive():
     questions = generate_feedback_questions(task_id)
     return render_template('deep-dive.html', questions=questions, task_id=task_id)
 
+@app.route('/check-solution', methods=['POST'])
+def check_solution():
+    data = request.get_json()
+    task_id = data['task_id']
+    solution = data['solution']
+    is_correct = check_code(task_id, solution)
+    feedback = get_feedback(task_id, solution)
+
+    # Use LA_manager to increment submission count
+    LA_manager.update_feedback("test_user", task_id, 0, is_correct, 1)
+
+    return jsonify(correct=is_correct, feedback=feedback)
 
 @app.route('/check-deep-dive-answer', methods=['POST'])
 def check_deep_dive_answer():
