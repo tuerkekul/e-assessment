@@ -69,3 +69,7 @@ def update_time_taken(user_id, task_id, time_taken):
     # Save the updated data
     save_data(data)
 
+
+def get_all_data():
+    data = load_data()
+    return data

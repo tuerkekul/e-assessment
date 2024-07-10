@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify, g
+from flask import Flask, render_template, request, jsonify
 import openai
 import random
 import sys
@@ -112,7 +112,6 @@ def generate_feedback_questions(task_id):
 @app.route('/')
 def home():
     task_id = "task1"  # Beispielhaft eine feste Aufgabe auswählen
-    g.task_id = "task1"
     task = tasks[task_id]
     return render_template('home.html', task=task['description'], code=task['code'], task_id=task_id)
 
@@ -120,7 +119,6 @@ def home():
 @app.route('/deep-dive.html')
 def deep_dive():
     task_id = "task1"  # Beispielhaft eine feste Aufgabe auswählen
-    g.task_id = "task1"
     questions = generate_feedback_questions(task_id)
     return render_template('deep-dive.html', questions=questions, task_id=task_id)
 
@@ -214,6 +212,11 @@ def update_time():
     return jsonify(success=True)
 
 
+@app.route('/assessment')
+def assessment():
+    data = LA_manager.get_all_data()
+    user_data = data.get("test_user", {})
+    return render_template('assessment.html', data=user_data, user_id="test_user")
 
 
 
