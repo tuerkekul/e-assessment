@@ -103,8 +103,14 @@ def generate_feedback_questions(task_id):
             generated_questions.append({
                 "question": question_text,
                 "type": question["type"],
-                "answer": question["answer"]
+                "answer": question["answer"]        
             })
+        elif question["type"] == "cloze":
+            generated_questions.append({
+                "question": question_text,
+                "type": question["type"],
+                "answers": question["answers"]
+            })    
     generated_feedback[task_id] = generated_questions  # Speichern der generierten Fragen und Antworten
     return generated_questions
 
@@ -169,6 +175,8 @@ def check_deep_dive_answer():
         correct_answers = set(question_data['correct_answer'])
         user_answers = set(user_answer)
         is_correct = user_answers == correct_answers
+    elif question_type == "cloze":
+        is_correct = all(user_answer.get(key) == correct_answer.get(key) for key in correct_answer)    
 
     # Use LA_manager to increment submission count
     LA_manager.update_feedback("test_user", task_id, question_number + 1, is_correct, 1, 10)
