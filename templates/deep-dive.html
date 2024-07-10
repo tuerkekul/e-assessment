@@ -38,44 +38,66 @@
         <h1 class="text-center dark-mode">Deep Dive</h1>
 
         <!-- Aufgabenstellung und Lösung -->
+        {% set show_task = true %}
+        {% for question in questions %}
+            {% if question.type == 'cloze' %}
+                {% set show_task = false %}
+            {% endif %}
+        {% endfor %}
+
+        {% if show_task %}
         <div class="code-container my-4 dark-mode">
             <h4 class="dark-mode">Aufgabenstellung</h4>
             <p id="task-description" class="dark-mode"></p>
             <h4 class="dark-mode">Lösungsvorschlag</h4>
             <textarea id="task-solution" class="form-control dark-mode" readonly></textarea>
         </div>
+        {% endif %}
 
         <!-- Fragen -->
         <h4 class="dark-mode">Deep Dive Fragen</h4>
         {% for question in questions %}
         <div class="question-container my-4 dark-mode">
-            <p class="dark-mode">Frage {{ loop.index }}: {{ question.question }}</p>
-            {% if question.type == 'single_choice' %}
-            <div>
-                {% for option in question.options %}
-                <div class="form-check">
-                    <input class="form-check-input dark-mode" type="radio" name="answer{{ loop.index }}"
-                        id="answer{{ loop.index }}-{{ loop.index0 }}" value="{{ option }}">
-                    <label class="form-check-label dark-mode" for="answer{{ loop.index }}-{{ loop.index0 }}">
-                        {{ option }}
-                    </label>
+            {% if question.type == 'cloze' %}
+                <p class="dark-mode">Frage {{ loop.index }}:</p>
+                <div>
+                    {% for part in question.question.split(" ") %}
+                        {% if part in ["{V1}", "{V2}", "{V3}", "{V4}"] %}
+                            <input type="text" name="{{ part }}" class="form-control d-inline-block w-auto mx-1 dark-mode" placeholder="Eingabe">
+                        {% else %}
+                            {{ part }}
+                        {% endif %}
+                    {% endfor %}
                 </div>
-                {% endfor %}
-            </div>
-            {% elif question.type == 'multiple_choice' %}
-            <div>
-                {% for option in question.options %}
-                <div class="form-check">
-                    <input class="form-check-input dark-mode" type="checkbox" name="answer{{ loop.index }}[]"
-                        id="answer{{ loop.index }}-{{ loop.index0 }}" value="{{ option }}">
-                    <label class="form-check-label dark-mode" for="answer{{ loop.index }}-{{ loop.index0 }}">
-                        {{ option }}
-                    </label>
-                </div>
-                {% endfor %}
-            </div>
             {% else %}
-            <input type="text" id="answer{{ loop.index }}" class="form-control dark-mode">
+                <p class="dark-mode">Frage {{ loop.index }}: {{ question.question }}</p>
+                {% if question.type == 'single_choice' %}
+                <div>
+                    {% for option in question.options %}
+                    <div class="form-check">
+                        <input class="form-check-input dark-mode" type="radio" name="answer{{ loop.index }}"
+                            id="answer{{ loop.index }}-{{ loop.index0 }}" value="{{ option }}">
+                        <label class="form-check-label dark-mode" for="answer{{ loop.index }}-{{ loop.index0 }}">
+                            {{ option }}
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% elif question.type == 'multiple_choice' %}
+                <div>
+                    {% for option in question.options %}
+                    <div class="form-check">
+                        <input class="form-check-input dark-mode" type="checkbox" name="answer{{ loop.index }}[]"
+                            id="answer{{ loop.index }}-{{ loop.index0 }}" value="{{ option }}">
+                        <label class="form-check-label dark-mode" for="answer{{ loop.index }}-{{ loop.index0 }}">
+                            {{ option }}
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <input type="text" id="answer{{ loop.index }}" class="form-control dark-mode">
+                {% endif %}
             {% endif %}
             <button class="btn btn-dark-mode mt-2 submit-button" data-index="{{ loop.index0 }}">Submit</button>
             <p id="feedback{{ loop.index }}" class="mt-2 dark-mode"></p>
