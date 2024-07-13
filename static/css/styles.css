@@ -64,37 +64,27 @@ h1.dark-mode {
     border: 1px solid #555;
 }
 
-/* Anpassung der Höhe der Eingabefelder */
 .dark-mode .form-control.d-inline-block.w-auto.mx-1[placeholder="Eingabe"] {
     background-color: #3a3a3a;
     color: #e0e0e0;
     border: 1px solid #555;
     border-radius: 4px;
     padding: 2px 5px;
-    /* Verringerte Polsterung für geringere Höhe */
     height: 1.5em;
-    /* Spezifische Höhe festgelegt */
     font-size: 0.875em;
-    /* Kleinere Schriftgröße */
 }
 
-/* Anpassung der Platzhalterfarbe */
 .dark-mode .form-control.d-inline-block.w-auto.mx-1[placeholder="Eingabe"]::placeholder {
     color: #888;
 }
 
-/* Anpassung des Zeilenabstands */
 .dark-mode .question-container {
     line-height: 1.5;
-    /* Erhöhter Zeilenabstand */
 }
 
-/* Zusätzlicher Abstand zwischen den Eingabefeldern */
 .dark-mode .form-control.d-inline-block.w-auto.mx-1 {
     margin-right: 10px;
-    /* Zusätzlicher rechter Rand */
     margin-bottom: 5px;
-    /* Zusätzlicher unterer Rand */
 }
 
 .dark-mode .question-container button {
