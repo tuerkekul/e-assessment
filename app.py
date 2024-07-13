@@ -131,9 +131,8 @@ def task(task_id):
     return render_template('home.html', task=task['description'], code=task['code'], task_id=task_id)
 
 
-@app.route('/deep-dive.html')
-def deep_dive():
-    task_id = "task1"  # Beispielhaft eine feste Aufgabe auswählen
+@app.route('/deep-dive/<task_id>')
+def deep_dive(task_id):
     questions = generate_feedback_questions(task_id)
     return render_template('deep-dive.html', questions=questions, task_id=task_id)
 
