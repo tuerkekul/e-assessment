@@ -34,7 +34,7 @@
                         "Attempts": 46
                     }
                 ],
-                "TimeTaken": 2884.3257849178312
+                "TimeTaken": 3072.9007849178306
             },
             "task2": {
                 "Questions": [
@@ -64,7 +64,17 @@
                         "Attempts": 2
                     }
                 ],
-                "TimeTaken": 302.75478491783144
+                "TimeTaken": 307.33378491783145
+            },
+            "task3": {
+                "Questions": [
+                    {
+                        "QuestionID": 0,
+                        "Response": false,
+                        "Attempts": 1
+                    }
+                ],
+                "TimeTaken": 0
             }
         }
     }

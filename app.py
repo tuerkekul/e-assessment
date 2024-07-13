@@ -125,6 +125,12 @@ def home():
     return render_template('home.html', task=task['description'], code=task['code'], task_id=task_id)
 
 
+@app.route('/task/<task_id>')
+def task(task_id):
+    task = tasks[task_id]
+    return render_template('home.html', task=task['description'], code=task['code'], task_id=task_id)
+
+
 @app.route('/deep-dive.html')
 def deep_dive():
     task_id = "task1"  # Beispielhaft eine feste Aufgabe auswählen
