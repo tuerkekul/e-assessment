@@ -33,40 +33,44 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     document.querySelectorAll('.question-container').forEach(function (container, index) {
+        const textarea = container.querySelector('textarea');
+        if (textarea) {
+            const codeEditor = CodeMirror.fromTextArea(textarea, {
+                lineNumbers: true,
+                mode: 'python',
+                theme: 'monokai'
+            });
+            container.codeEditor = codeEditor;
+        }
         container.querySelector('button').addEventListener('click', function () {
-            submitAnswer(index);
+            submitAnswer(index, container);
         });
     });
 });
 
-function submitAnswer(index) {
+function submitAnswer(index, container) {
     let answer;
-    const questionContainer = document.querySelectorAll('.question-container')[index];
     const feedback = document.getElementById(`feedback${index + 1}`);
     
-    if (questionContainer.querySelector('.form-check-input[type="radio"]')) {
-        const options = questionContainer.querySelectorAll('.form-check-input[type="radio"]');
+    if (container.querySelector('.form-check-input[type="radio"]')) {
+        const options = container.querySelectorAll('.form-check-input[type="radio"]');
         options.forEach(option => {
             if (option.checked) {
                 answer = option.value;
             }
         });
-    } else if (questionContainer.querySelector('.form-check-input[type="checkbox"]')) {
+    } else if (container.querySelector('.form-check-input[type="checkbox"]')) {
         answer = [];
-        const options = questionContainer.querySelectorAll('.form-check-input[type="checkbox"]');
+        const options = container.querySelectorAll('.form-check-input[type="checkbox"]');
         options.forEach(option => {
             if (option.checked) {
                 answer.push(option.value);
             }
         });
-    } else if (questionContainer.querySelector('input[type="text"]')) {
-        answer = {};
-        const inputs = questionContainer.querySelectorAll('input[type="text"]');
-        inputs.forEach(input => {
-            answer[input.name] = input.value;
-        });
+    } else if (container.querySelector('textarea')) {
+        answer = container.codeEditor.getValue();
     } else {
-        answer = questionContainer.querySelector('input[type="text"]').value;
+        answer = container.querySelector('input[type="text"]').value;
     }
 
     const taskId = document.getElementById('task-id').value;
@@ -86,8 +90,8 @@ function submitAnswer(index) {
     .then(data => {
         feedback.textContent = data.correct ? 'Richtig!' : 'Falsch, probiere es erneut!';
         
-        if (questionContainer.querySelector('input[type="text"]')) {
-            const inputs = questionContainer.querySelectorAll('input[type="text"]');
+        if (container.querySelector('input[type="text"]')) {
+            const inputs = container.querySelectorAll('input[type="text"]');
             inputs.forEach(input => {
                 const key = input.name.replace(/[{}]/g, '');
                 const correctAnswers = data.correct_answers[key];
@@ -104,20 +108,25 @@ function submitAnswer(index) {
     });
 }
 
-function resetSelection(questionContainer) {
-    const radioOptions = questionContainer.querySelectorAll('.form-check-input[type="radio"]');
+function resetSelection(container) {
+    const radioOptions = container.querySelectorAll('.form-check-input[type="radio"]');
     radioOptions.forEach(option => {
         option.checked = false;
     });
 
-    const checkboxOptions = questionContainer.querySelectorAll('.form-check-input[type="checkbox"]');
+    const checkboxOptions = container.querySelectorAll('.form-check-input[type="checkbox"]');
     checkboxOptions.forEach(option => {
         option.checked = false;
     });
 
-    const textInputs = questionContainer.querySelectorAll('input[type="text"]');
+    const textInputs = container.querySelectorAll('input[type="text"]');
     textInputs.forEach(input => {
         input.value = '';
         input.style.borderColor = '';
     });
+
+    const codeEditor = container.codeEditor;
+    if (codeEditor) {
+        codeEditor.setValue('');
+    }
 }

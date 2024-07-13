@@ -102,16 +102,23 @@ def generate_feedback_questions(task_id):
             generated_questions.append({
                 "question": question_text,
                 "type": question["type"],
-                "answer": question["answer"]        
+                "answer": question["answer"]
             })
         elif question["type"] == "cloze":
             generated_questions.append({
                 "question": question_text,
                 "type": question["type"],
                 "answers": question["answers"]
-            })    
+            })
+        elif question["type"] == "code":
+            generated_questions.append({
+                "question": question_text,
+                "type": question["type"],
+                "answer": question["answer"]
+            })   
     generated_feedback[task_id] = generated_questions  # Speichern der generierten Fragen und Antworten
     return generated_questions
+
 
 def update_feedback(user, task_id, question_index, is_correct, score, max_score):
     # Beispielhafte Logik der Funktion
@@ -187,12 +194,13 @@ def check_deep_dive_answer():
             else:
                 is_correct = False
                 break
+    elif question_type == "code":
+        is_correct = check_code(task_id, user_answer)
 
     # Use LA_manager to increment submission count
     LA_manager.update_feedback("test_user", task_id, question_number + 1, is_correct, 1)
 
     return jsonify(correct=is_correct, correct_answers=correct_answers)
-
 
 
 @app.route('/task-details/<task_id>', methods=['GET'])
