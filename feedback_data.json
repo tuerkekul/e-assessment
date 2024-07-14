@@ -11,30 +11,30 @@
                     {
                         "QuestionID": 1,
                         "Response": true,
-                        "Attempts": 38
+                        "Attempts": 42
                     },
                     {
                         "QuestionID": 5,
-                        "Response": false,
-                        "Attempts": 12
+                        "Response": true,
+                        "Attempts": 36
                     },
                     {
                         "QuestionID": 4,
                         "Response": true,
-                        "Attempts": 11
+                        "Attempts": 13
                     },
                     {
                         "QuestionID": 2,
                         "Response": true,
-                        "Attempts": 8
+                        "Attempts": 9
                     },
                     {
                         "QuestionID": 3,
                         "Response": true,
-                        "Attempts": 48
+                        "Attempts": 49
                     }
                 ],
-                "TimeTaken": 3108.931784917831
+                "TimeTaken": 3115.379784917831
             },
             "task2": {
                 "Questions": [
@@ -86,12 +86,12 @@
                     {
                         "QuestionID": 1,
                         "Response": true,
-                        "Attempts": 3
+                        "Attempts": 4
                     },
                     {
                         "QuestionID": 5,
                         "Response": false,
-                        "Attempts": 3
+                        "Attempts": 7
                     },
                     {
                         "QuestionID": 2,
@@ -101,7 +101,7 @@
                     {
                         "QuestionID": 4,
                         "Response": true,
-                        "Attempts": 11
+                        "Attempts": 12
                     }
                 ],
                 "TimeTaken": 0

@@ -42,11 +42,25 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             container.codeEditor = codeEditor;
         }
+
+        // Ensure only one radio button is selected per question
+        const radioButtons = container.querySelectorAll('.form-check-input[type="radio"]');
+        radioButtons.forEach(function (radio) {
+            radio.addEventListener('click', function () {
+                radioButtons.forEach(function (otherRadio) {
+                    if (otherRadio !== radio) {
+                        otherRadio.checked = false;
+                    }
+                });
+            });
+        });
+
         container.querySelector('button').addEventListener('click', function () {
             submitAnswer(index, container);
         });
     });
 });
+
 
 function submitAnswer(index, container) {
     let answer;
