@@ -246,7 +246,7 @@ deepdive_questions = {
                 }
             },
             {
-                "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Summe der Zahlen berechnet: Der Code verwendet eine Schleife, die von {V1} bis {V2} läuft. Innerhalb der Schleife wird jede Zahl zur Variablen {V3} addiert. Am Ende enthält die Variable {V3} die Summe aller Zahlen von {V1} bis {V4}.",
+                "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Summe der Zahlen berechnet: Der Code verwendet eine Schleife, die von {V1} bis {V2} läuft. Innerhalb der Schleife wird jede Zahl zur Variablen {V3} addiert. Am Ende enthält die Variable {V3} die Summe aller Zahlen von {V1} bis {V4} .",
                 "type": "cloze",
                 "answers": {
                     "V1": ["1", "eins"],
@@ -447,7 +447,7 @@ deepdive_questions = {
                 }
             },
             {
-                "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Fibonacci-Folge berechnet: Der Code startet mit den Zahlen {V1} und {V2}. Für jedes weitere Element der Sequenz wird die Summe der beiden vorhergehenden Zahlen berechnet, was durch den Ausdruck {V3} + {V4} erreicht wird.",
+                "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Fibonacci-Folge berechnet: Der Code startet mit den Zahlen {V1} und {V2} . Für jedes weitere Element der Sequenz wird die Summe der beiden vorhergehenden Zahlen berechnet, was durch den Ausdruck {V3} + {V4} erreicht wird.",
                 "type": "cloze",
                 "answers": {
                     "V1": ["0", "null"],
