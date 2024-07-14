@@ -11,30 +11,30 @@
                     {
                         "QuestionID": 1,
                         "Response": true,
-                        "Attempts": 31
+                        "Attempts": 38
                     },
                     {
                         "QuestionID": 5,
                         "Response": false,
-                        "Attempts": 8
+                        "Attempts": 12
                     },
                     {
                         "QuestionID": 4,
                         "Response": true,
-                        "Attempts": 9
+                        "Attempts": 11
                     },
                     {
                         "QuestionID": 2,
                         "Response": true,
-                        "Attempts": 7
+                        "Attempts": 8
                     },
                     {
                         "QuestionID": 3,
                         "Response": true,
-                        "Attempts": 47
+                        "Attempts": 48
                     }
                 ],
-                "TimeTaken": 3097.112784917831
+                "TimeTaken": 3108.931784917831
             },
             "task2": {
                 "Questions": [
@@ -81,7 +81,27 @@
                     {
                         "QuestionID": 3,
                         "Response": false,
-                        "Attempts": 6
+                        "Attempts": 8
+                    },
+                    {
+                        "QuestionID": 1,
+                        "Response": true,
+                        "Attempts": 3
+                    },
+                    {
+                        "QuestionID": 5,
+                        "Response": false,
+                        "Attempts": 3
+                    },
+                    {
+                        "QuestionID": 2,
+                        "Response": false,
+                        "Attempts": 2
+                    },
+                    {
+                        "QuestionID": 4,
+                        "Response": true,
+                        "Attempts": 11
                     }
                 ],
                 "TimeTaken": 0

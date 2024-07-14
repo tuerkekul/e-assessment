@@ -180,7 +180,7 @@ def check_deep_dive_answer():
     elif question_type == "single_choice":
         is_correct = user_answer == correct_answer
     elif question_type == "multiple_choice":
-        correct_answer_set = set(correct_answers)
+        correct_answer_set = set(correct_answer.split(', '))
         user_answer_set = set(user_answer)
         is_correct = user_answer_set == correct_answer_set
     elif question_type == "cloze":

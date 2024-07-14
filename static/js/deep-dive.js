@@ -69,6 +69,12 @@ function submitAnswer(index, container) {
         });
     } else if (container.querySelector('textarea')) {
         answer = container.codeEditor.getValue();
+    } else if (container.querySelectorAll('input[type="text"]').length > 1) {
+        answer = {};
+        const inputs = container.querySelectorAll('input[type="text"]');
+        inputs.forEach(input => {
+            answer[input.name] = input.value;
+        });
     } else {
         answer = container.querySelector('input[type="text"]').value;
     }
