@@ -332,8 +332,9 @@ deepdive_questions = {
             {
                 "template": "In welchem Fall könnte `anzahl_woerter` 1 sein, auch wenn der String mehrere Wörter enthält?",
                 "type": "multiple_choice",
-                "correct_answer": "a) {V1}, d) {V4}",
+                "correct_answer": "d) Sowohl a als auch d sind korrekt.",
                 "wrong_answers": [
+                    "a) {V1}",
                     "b) {V2}",
                     "c) {V3}"
                 ],
