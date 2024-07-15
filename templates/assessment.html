@@ -21,7 +21,7 @@
         <a href="/task/task3">Task 3</a>
         <a href="/task/task4">Task 4</a>
         <a href="/task/task5">Task 5</a>
-        <a href="/assessment">Assessment</a>
+        <a href="/assessment">Learning Analytics</a>
     </div>
 
     <div class="container mt-5 dark-mode">
@@ -55,8 +55,8 @@
             data: {
                 labels: taskLabels,
                 datasets: [{
-                    label: 'Time Spent (seconds)',
-                    data: timeSpentData,
+                    label: 'Time Spent (minutes)',
+                    data: timeSpentData.map(time => Math.round((time / 60) * 100) / 100),
                     backgroundColor: 'rgba(75, 192, 192, 0.2)',
                     borderColor: 'rgba(75, 192, 192, 1)',
                     borderWidth: 1

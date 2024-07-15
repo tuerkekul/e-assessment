@@ -228,3 +228,17 @@ h1.dark-mode {
     margin-right: 5px;
     border: 1px solid;
 }
+
+.back-arrow {
+    margin-right: 15px;
+    font-size: 1.5rem;
+}
+
+.back-arrow a {
+    color: #fff; /* Adjust color as needed */
+    text-decoration: none;
+}
+
+.back-arrow a:hover {
+    text-decoration: underline;
+}
