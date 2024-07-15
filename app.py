@@ -169,6 +169,11 @@ def check_deep_dive_answer():
     answer = question_data.get('answer')
     question_type = question_data['type']
 
+    if not user_answer.strip():
+        is_correct = False
+        LA_manager.update_feedback("test_user", task_id, question_number + 1, is_correct, 1)
+        return jsonify(correct=is_correct, correct_answers=correct_answers)
+
     if question_type == "freitext":
         request_message = f"Check the input for its content against the provided answer and determine if it matches in terms of content. If it matches, respond with 'Correct'. Otherwise, respond with 'Incorrect'.\n\nQuestion: {question_data['question']}\nUser Answer: {user_answer}\nExpected Answer: {answer}"
         response = openai.ChatCompletion.create(
