@@ -166,17 +166,20 @@ def check_deep_dive_answer():
     question_data = generated_feedback[task_id][question_number]
     correct_answers = question_data.get('answers')
     correct_answer = question_data.get('correct_answer')
+    answer = question_data.get('answer')
     question_type = question_data['type']
 
     if question_type == "freitext":
+        request_message = f"Check the input for its content against the provided answer and determine if it matches in terms of content. If it matches, respond with 'Correct'. Otherwise, respond with 'Incorrect'.\n\nQuestion: {question_data['question']}\nUser Answer: {user_answer}\nExpected Answer: {answer}"
         response = openai.ChatCompletion.create(
-            model="gpt-4",
+            model="gpt-4o",
             messages=[
                 {"role": "system", "content": "You are a helpful assistant."},
-                {"role": "user", "content": f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answers}\nRespond with 'Correct' or 'Incorrect'."}
+                {"role": "user", "content": request_message}
             ]
         )
-        is_correct = response['choices'][0]['message']['content'].strip() == "Correct"
+        model_response = response['choices'][0]['message']['content'].strip()
+        is_correct = model_response == "Correct"
     elif question_type == "single_choice":
         is_correct = user_answer == correct_answer
     elif question_type == "multiple_choice":

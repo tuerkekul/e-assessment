@@ -81,8 +81,8 @@ function submitAnswer(index, container) {
                 answer.push(option.value);
             }
         });
-    } else if (container.querySelector('textarea')) {
-        answer = container.codeEditor.getValue();
+    } else if (container.querySelector('textarea')) {  
+        answer = container.querySelector('textarea').value;
     } else if (container.querySelectorAll('input[type="text"]').length > 1) {
         answer = {};
         const inputs = container.querySelectorAll('input[type="text"]');
