@@ -8,6 +8,7 @@ import time
 from tasks import tasks
 from deepdive import deepdive_questions
 import LA_manager
+import itertools
 
 app = Flask(__name__)
 openai.api_key = '***REMOVED***'
@@ -22,6 +23,8 @@ def extract_number_from_code(user_code):
         return match.group(1)
     return None
 
+def normalize_text(text):
+    return text.strip().lower().replace(" ", "")
 
 def check_code(task_id, user_code):
     task = tasks[task_id]
@@ -79,6 +82,11 @@ def replace_variables(template, variables):
         template = template.replace(f"{{{var}}}", value)
     return template
 
+def generate_cloze_combinations(question):
+    variables = question['answers']
+    keys, values = zip(*variables.items())
+    combinations = [dict(zip(keys, combination)) for combination in itertools.product(*values)]
+    return combinations
 
 def generate_feedback_questions(task_id):
     template = deepdive_questions.get(task_id, {})
@@ -88,10 +96,20 @@ def generate_feedback_questions(task_id):
         question_text = question["template"]
         if "variables" in question:
             question_text = replace_variables(question_text, question["variables"])
+        
+        correct_answer = question.get("correct_answer")
+        if correct_answer is not None:
+            if isinstance(correct_answer, list):
+                correct_answer = [replace_variables(ans, question.get("variables", {})) for ans in correct_answer]
+            else:
+                correct_answer = replace_variables(correct_answer, question.get("variables", {}))
+
+
+
         if question["type"] == "single_choice" or question["type"] == "multiple_choice":
-            correct_answer = replace_variables(question["correct_answer"], question.get("variables", {}))
             wrong_answers = [replace_variables(ans, question.get("variables", {})) for ans in question["wrong_answers"]]
-            all_answers = wrong_answers + [correct_answer]
+            all_answers = wrong_answers + ([correct_answer] if isinstance(correct_answer, str) else correct_answer)
+            all_answers.sort()
             generated_questions.append({
                 "question": question_text,
                 "type": question["type"],
@@ -105,11 +123,12 @@ def generate_feedback_questions(task_id):
                 "answer": question["answer"]
             })
         elif question["type"] == "cloze":
+            combinations = generate_cloze_combinations(question)
             generated_questions.append({
                 "question": question_text,
                 "type": question["type"],
-                "answers": question["answers"]
-            })
+                "combinations": combinations
+    })
         elif question["type"] == "code":
             generated_questions.append({
                 "question": question_text,
@@ -118,7 +137,6 @@ def generate_feedback_questions(task_id):
             })   
     generated_feedback[task_id] = generated_questions  # Speichern der generierten Fragen und Antworten
     return generated_questions
-
 
 def update_feedback(user, task_id, question_index, is_correct, score, max_score):
     # Beispielhafte Logik der Funktion
@@ -191,22 +209,29 @@ def check_deep_dive_answer():
     elif question_type == "single_choice":
         is_correct = user_answer == correct_answer
     elif question_type == "multiple_choice":
-        correct_answer_set = set(correct_answer.split(', '))
+        correct_answer_set = set(correct_answer.split(', ')) if isinstance(correct_answer, str) else set(correct_answer)
         user_answer_set = set(user_answer)
         is_correct = user_answer_set == correct_answer_set
     elif question_type == "cloze":
         is_correct = True
-        for key, user_val in user_answer.items():
-            key_without_braces = key.replace("{", "").replace("}", "")
-            if key_without_braces in correct_answers:
-                if user_val not in correct_answers[key_without_braces]:
-                    is_correct = False
+        combinations = question_data.get('combinations', [])
+        for combination in combinations:
+            temp_correct = True
+            for key, user_val in user_answer.items():
+                key_without_braces = key.replace("{", "").replace("}", "")
+                if key_without_braces in combination:
+                # Vergleiche normalisierte Texte
+                    if normalize_text(combination[key_without_braces]) != normalize_text(user_val):
+                        temp_correct = False
+                        break
+                else:
+                    temp_correct = False
                     break
-            else:
-                is_correct = False
+            if temp_correct:
+                is_correct = True
                 break
-    elif question_type == "code":
-        is_correct = check_code(task_id, user_answer)
+        else:
+            is_correct = False
 
     # Use LA_manager to increment submission count
     LA_manager.update_feedback("test_user", task_id, question_number + 1, is_correct, 1)
