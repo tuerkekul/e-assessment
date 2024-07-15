@@ -5,11 +5,11 @@ deepdive_questions = {
             {
                 "template": "Was bedeutet % (Modulo)?",
                 "type": "single_choice",
-                "correct_answer": "{V1}",
+                "correct_answer": "a) {V1}",
                 "wrong_answers": [
-                    "{V2}",
-                    "{V3}",
-                    "{V4}"
+                    "b) {V2}",
+                    "c) {V3}",
+                    "d) {V4}"
                 ],
                 "variables": {
                     "V1": [
@@ -89,10 +89,10 @@ deepdive_questions = {
     "task2": {
         "questions": [
             {
-                "template": "Was macht die Listenverständnis in Python?",
+                "template": "Was macht das Listenverständnis in Python?",
                 "type": "single_choice",
-                "correct_answer": "{V1}",
-                "wrong_answers": ["{V2}", "{V3}", "{V4}"],
+                "correct_answer": "a) {V1}",
+                "wrong_answers": ["b) {V2}", "c) {V3}", "d) {V4}"],
                 "variables": {
                     "V1": [
                         "Erstellt eine neue Liste durch Iteration über ein bestehendes Iterable.",
@@ -122,14 +122,14 @@ deepdive_questions = {
                 "answer": "Die Liste `gerade_zahlen` wird nur die ungeraden Zahlen aus der ursprünglichen Liste `zahlen` enthalten."
             },
             {
-                "template": "Wie könnte man die Aufgabe lösen, wenn man keine Listenverständnis verwenden möchte?",
-                "type": "code",
+                "template": "Wie könnte man die Aufgabe lösen, wenn man kein Listenverständnis verwenden möchte?",
+                "type": "freitext",
                 "answer": "gerade_zahlen = []\nfor x in zahlen:\n    if x % 2 == 0:\n        gerade_zahlen.append(x)"
             },
             {
                 "template": "In welchem Fall könnte die Liste `gerade_zahlen` leer sein?",
                 "type": "multiple_choice",
-                "correct_answer": "{V2}, {V4}",
+                "correct_answer": ["b) {V2}", "d) {V4}"],
                 "wrong_answers": [
                     "a) {V1}",
                     "c) {V3}"
@@ -158,7 +158,7 @@ deepdive_questions = {
                 }
             },
             {
-                "template": "Fülle die Lücken im folgenden Text aus: Der Code verwendet eine Listenverständnis, um nur die {V1} Zahlen aus der Liste `zahlen` zu filtern und sie in der Liste `gerade_zahlen` zu speichern. Dies wird erreicht, indem überprüft wird, ob eine Zahl durch {V2} teilbar ist.",
+                "template": "Fülle die Lücken im folgenden Text aus: Der Code verwendet das Listenverständnis, um nur die {V1} Zahlen aus der Liste `zahlen` zu filtern und sie in der Liste `gerade_zahlen` zu speichern. Dies wird erreicht, indem überprüft wird, ob eine Zahl durch {V2} teilbar ist.",
                 "type": "cloze",
                 "answers": {
                     "V1": ["geraden", "ungeraden"],
@@ -173,14 +173,14 @@ deepdive_questions = {
             {
                 "template": "Was macht die `range` Funktion in Python?",
                 "type": "single_choice",
-                "correct_answer": "{V1}",
+                "correct_answer": "d) {V4}",
                 "wrong_answers": [
-                    "{V2}",
-                    "{V3}",
-                    "{V4}"
+                    "b) {V2}",
+                    "c) {V3}",
+                    "a) {V1}"
                 ],
                 "variables": {
-                    "V1": [
+                    "V4": [
                         "Generiert ein Iterable von Zahlen.",
                         "Generiert eine Sequenz von Zahlen.",
                         "Generiert eine Folge von Zahlen."
@@ -195,7 +195,7 @@ deepdive_questions = {
                         "Generiert eine Verkettung von Zahlen.",
                         "Generiert eine Zeichenkette von Zahlen."
                     ],
-                    "V4": [
+                    "V1": [
                         "Generiert ein Dictionary von Zahlen.",
                         "Generiert ein Wörterbuch von Zahlen.",
                         "Generiert eine Zuordnung von Zahlen."
@@ -214,7 +214,7 @@ deepdive_questions = {
             },
             {
                 "template": "Wie könnte man die Aufgabe mit einer List Comprehension lösen?",
-                "type": "code",
+                "type": "freitext",
                 "answer": "summe = sum([i for i in range(1, 101)])\nprint(summe)"
             },
             {
@@ -246,13 +246,12 @@ deepdive_questions = {
                 }
             },
             {
-                "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Summe der Zahlen berechnet: Der Code verwendet eine Schleife, die von {V1} bis {V2} läuft. Innerhalb der Schleife wird jede Zahl zur Variablen {V3} addiert. Am Ende enthält die Variable {V3} die Summe aller Zahlen von {V1} bis {V4} .",
+                "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Summe der Zahlen berechnet: Der Code verwendet eine Schleife, die von {V1} bis {V2} läuft. Innerhalb der Schleife wird jede Zahl zur Variablen {V3} addiert. Am Ende enthält die Variable {V3} die Summe aller Zahlen von {V1} bis {V2} .",
                 "type": "cloze",
                 "answers": {
                     "V1": ["1", "eins"],
                     "V2": ["100", "einhundert"],
-                    "V3": ["summe", "total"],
-                    "V4": ["100", "einhundert"]
+                    "V3": ["summe", "total"]
                 }
             }
             # Weitere Feedbackfragen können hier hinzugefügt werden
@@ -263,14 +262,14 @@ deepdive_questions = {
             {
                 "template": "Was macht die `split` Funktion in Python?",
                 "type": "single_choice",
-                "correct_answer": "{V1}",
+                "correct_answer": "c) {V3}",
                 "wrong_answers": [
-                    "{V2}",
-                    "{V3}",
-                    "{V4}"
+                    "b) {V2}",
+                    "a) {V1}",
+                    "d) {V4}"
                 ],
                 "variables": {
-                    "V1": [
+                    "V3": [
                         "Trennt einen String in eine Liste von Teilstrings basierend auf einem Trennzeichen.",
                         "Teilt einen String in mehrere Teilstrings auf.",
                         "Zerlegt einen String in einzelne Wörter."
@@ -280,7 +279,7 @@ deepdive_questions = {
                         "Verbindet mehrere Strings zu einem.",
                         "Kombiniert mehrere Strings zu einem."
                     ],
-                    "V3": [
+                    "V1": [
                         "Sortiert die Wörter in einem String.",
                         "Ordnet die Wörter in einem String neu an.",
                         "Sortiert die Elemente in einem String."
@@ -295,11 +294,11 @@ deepdive_questions = {
             {
                 "template": "Was passiert, wenn `text.split(' ')` anstelle von `text.split()` verwendet wird?",
                 "type": "single_choice",
-                "correct_answer": "{V4}",
+                "correct_answer": "d) {V4}",
                 "wrong_answers": [
-                    "{V1}",
-                    "{V2}",
-                    "{V3}"
+                    "a) {V1}",
+                    "b) {V2}",
+                    "c) {V3}"
                 ],
                 "variables": {
                     "V1": [
@@ -326,15 +325,15 @@ deepdive_questions = {
             },
             {
                 "template": "Wie könnte man die Anzahl der Wörter ohne die `split` Methode zählen?",
-                "type": "code",
+                "type": "freitext",
                 "answer": "anzahl_woerter = 0\nin_wort = False\nfor char in text:\n    if char.isspace():\n        in_wort = False\n    elif not in_wort:\n        in_wort = True\n        anzahl_woerter += 1\n\nprint(anzahl_woerter)"
             },
             {
                 "template": "In welchem Fall könnte `anzahl_woerter` 1 sein, auch wenn der String mehrere Wörter enthält?",
                 "type": "multiple_choice",
-                "correct_answer": "d) Sowohl a als auch d sind korrekt.",
+                "correct_answer": ["a) {V1}","d) {V4}"],
                 "wrong_answers": [
-                    "a) {V1}",
+
                     "b) {V2}",
                     "c) {V3}"
                 ],
@@ -377,18 +376,18 @@ deepdive_questions = {
             {
                 "template": "Was ist die Fibonacci-Folge?",
                 "type": "single_choice",
-                "correct_answer": "{V1}",
+                "correct_answer": "b) {V2}",
                 "wrong_answers": [
-                    "{V2}",
-                    "{V3}",
-                    "{V4}"
+                    "a) {V1}",
+                    "c) {V3}",
+                    "d) {V4}"
                 ],
                 "variables": {
-                    "V1": [
+                    "V2": [
                         "Eine Zahlenfolge, bei der jede Zahl die Summe der beiden vorhergehenden ist.",
                         "Eine Zahlenfolge, bei der jede Zahl die Summe der letzten zwei Zahlen ist."
                     ],
-                    "V2": [
+                    "V1": [
                         "Eine Zahlenfolge, bei der jede Zahl das Produkt der beiden vorhergehenden ist.",
                         "Eine Zahlenfolge, bei der jede Zahl das Produkt der letzten drei Zahlen ist.",
                         "Eine Zahlenfolge, bei der jede Zahl das Produkt der vorhergehenden und der nächsten Zahl ist."
@@ -412,17 +411,17 @@ deepdive_questions = {
             },
             {
                 "template": "Wie könnte man die Aufgabe mit einer rekursiven Funktion lösen?",
-                "type": "code",
+                "type": "freitext",
                 "answer": "def fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        seq = fibonacci(n-1)\n        seq.append(seq[-1] + seq[-2])\n        return seq\n\nprint(fibonacci(10))"
             },
             {
                 "template": "In welchem Fall könnte die Fibonacci-Folge endlos weitergehen?",
-                "type": "multiple_choice",
-                "correct_answer": "{V1}",
+                "type": "single_choice",
+                "correct_answer": "a) {V1}",
                 "wrong_answers": [
-                    "{V2}",
-                    "{V3}",
-                    "{V4}"
+                    "b) {V2}",
+                    "c) {V3}",
+                    "d) {V4}"
                 ],
                 "variables": {
                     "V1": [

@@ -88,10 +88,19 @@ def generate_feedback_questions(task_id):
         question_text = question["template"]
         if "variables" in question:
             question_text = replace_variables(question_text, question["variables"])
+
+        correct_answer = question.get("correct_answer")
+        if correct_answer is not None:
+            if isinstance(correct_answer, list):
+                correct_answer = [replace_variables(ans, question.get("variables", {})) for ans in correct_answer]
+            else:
+                correct_answer = replace_variables(correct_answer, question.get("variables", {}))
+
         if question["type"] == "single_choice" or question["type"] == "multiple_choice":
-            correct_answer = replace_variables(question["correct_answer"], question.get("variables", {}))
             wrong_answers = [replace_variables(ans, question.get("variables", {})) for ans in question["wrong_answers"]]
-            all_answers = wrong_answers + [correct_answer]
+            all_answers = wrong_answers + ([correct_answer] if isinstance(correct_answer, str) else correct_answer if correct_answer is not None else [])
+            all_answers.sort()
+
             generated_questions.append({
                 "question": question_text,
                 "type": question["type"],
@@ -169,7 +178,7 @@ def check_deep_dive_answer():
     answer = question_data.get('answer')
     question_type = question_data['type']
 
-    
+    # Überprüfen, ob die Antwort leer ist
     if question_type in ["freitext", "cloze", "single_choice"]:
         if isinstance(user_answer, str) and not user_answer.strip():
             return jsonify(correct=False, correct_answers=None)
@@ -178,7 +187,7 @@ def check_deep_dive_answer():
             return jsonify(correct=False, correct_answers=None)
 
     if question_type == "freitext":
-        request_message = f"Check the input for its content against the provided answer and determine if it matches in terms of content. If it matches, respond with 'Correct'. Otherwise, respond with 'Incorrect'.\n\nQuestion: {question_data['question']}\nUser Answer: {user_answer}\nExpected Answer: {answer}"
+        request_message = f"Check the input for its content against the provided answer and determine if it matches in terms of content. If it matches, respond with 'Correct'. Otherwise, respond with 'Incorrect'.\n\nQuestion: {question_data['template']}\nUser Answer: {user_answer}\nExpected Answer: {answer}"
         response = openai.ChatCompletion.create(
             model="gpt-4o",
             messages=[
@@ -191,7 +200,7 @@ def check_deep_dive_answer():
     elif question_type == "single_choice":
         is_correct = user_answer == correct_answer
     elif question_type == "multiple_choice":
-        correct_answer_set = set(correct_answer.split(', '))
+        correct_answer_set = set(correct_answer.split(', ')) if isinstance(correct_answer, str) else set(correct_answer)
         user_answer_set = set(user_answer)
         is_correct = user_answer_set == correct_answer_set
     elif question_type == "cloze":
@@ -212,7 +221,6 @@ def check_deep_dive_answer():
     LA_manager.update_feedback("test_user", task_id, question_number + 1, is_correct, 1)
 
     return jsonify(correct=is_correct, correct_answers=correct_answers)
-
 
 @app.route('/task-details/<task_id>', methods=['GET'])
 def get_task_details(task_id):
