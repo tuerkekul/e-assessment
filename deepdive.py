@@ -123,7 +123,7 @@ deepdive_questions = {
             },
             {
                 "template": "Wie könnte man die Aufgabe lösen, wenn man keine Listenverständnis verwenden möchte?",
-                "type": "freitext",
+                "type": "code",
                 "answer": "gerade_zahlen = []\nfor x in zahlen:\n    if x % 2 == 0:\n        gerade_zahlen.append(x)"
             },
             {
@@ -214,7 +214,7 @@ deepdive_questions = {
             },
             {
                 "template": "Wie könnte man die Aufgabe mit einer List Comprehension lösen?",
-                "type": "freitext",
+                "type": "code",
                 "answer": "summe = sum([i for i in range(1, 101)])\nprint(summe)"
             },
             {
@@ -246,7 +246,7 @@ deepdive_questions = {
                 }
             },
             {
-                "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Summe der Zahlen berechnet: Der Code verwendet eine Schleife, die von {V1} bis {V2} läuft. Innerhalb der Schleife wird jede Zahl zur Variablen {V3} addiert. Am Ende enthält die Variable {V3} die Summe aller Zahlen von {V1} bis {V4}.",
+                "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Summe der Zahlen berechnet: Der Code verwendet eine Schleife, die von {V1} bis {V2} läuft. Innerhalb der Schleife wird jede Zahl zur Variablen {V3} addiert. Am Ende enthält die Variable {V3} die Summe aller Zahlen von {V1} bis {V4} .",
                 "type": "cloze",
                 "answers": {
                     "V1": ["1", "eins"],
@@ -326,14 +326,15 @@ deepdive_questions = {
             },
             {
                 "template": "Wie könnte man die Anzahl der Wörter ohne die `split` Methode zählen?",
-                "type": "freitext",
+                "type": "code",
                 "answer": "anzahl_woerter = 0\nin_wort = False\nfor char in text:\n    if char.isspace():\n        in_wort = False\n    elif not in_wort:\n        in_wort = True\n        anzahl_woerter += 1\n\nprint(anzahl_woerter)"
             },
             {
                 "template": "In welchem Fall könnte `anzahl_woerter` 1 sein, auch wenn der String mehrere Wörter enthält?",
                 "type": "multiple_choice",
-                "correct_answer": "a) {V1}, d) {V4}",
+                "correct_answer": "d) Sowohl a als auch d sind korrekt.",
                 "wrong_answers": [
+                    "a) {V1}",
                     "b) {V2}",
                     "c) {V3}"
                 ],
@@ -411,7 +412,7 @@ deepdive_questions = {
             },
             {
                 "template": "Wie könnte man die Aufgabe mit einer rekursiven Funktion lösen?",
-                "type": "freitext",
+                "type": "code",
                 "answer": "def fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        seq = fibonacci(n-1)\n        seq.append(seq[-1] + seq[-2])\n        return seq\n\nprint(fibonacci(10))"
             },
             {
@@ -447,7 +448,7 @@ deepdive_questions = {
                 }
             },
             {
-                "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Fibonacci-Folge berechnet: Der Code startet mit den Zahlen {V1} und {V2}. Für jedes weitere Element der Sequenz wird die Summe der beiden vorhergehenden Zahlen berechnet, was durch den Ausdruck {V3} + {V4} erreicht wird.",
+                "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Fibonacci-Folge berechnet: Der Code startet mit den Zahlen {V1} und {V2} . Für jedes weitere Element der Sequenz wird die Summe der beiden vorhergehenden Zahlen berechnet, was durch den Ausdruck {V3} + {V4} erreicht wird.",
                 "type": "cloze",
                 "answers": {
                     "V1": ["0", "null"],

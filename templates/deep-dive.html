@@ -9,82 +9,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.6/codemirror.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.6/theme/monokai.min.css">
     <link rel="stylesheet" href="/static/css/styles.css">
-    <style>
-        #loading-circle {
-            display: none;
-            border: 8px solid #f3f3f3;
-            border-top: 8px solid #6e6e6e;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 2s linear infinite;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 9999;
-        }
-
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* Floating button */
-        .floating-button {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            cursor: pointer;
-            z-index: 1000;
-        }
-
-        /* Popup menu */
-        .popup-menu {
-            display: none;
-            position: fixed;
-            bottom: 90px;
-            right: 20px;
-            background-color: #3a3a3a;
-            border: 1px solid #3a3a3a;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            z-index: 1000;
-        }
-
-        .popup-menu a {
-            display: block;
-            padding: 10px 15px;
-            color: #ffffff;
-            text-decoration: none;
-        }
-
-        .popup-menu a:hover {
-            background-color: #1685e3;
-        }
-
-        .navbar-toggler-icon {
-            background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255, 255, 255, 1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
-            width: 30px;
-            height: 30px;
-        }
-    </style>
     <script>
         let startTime = Date.now();
 
@@ -125,94 +49,97 @@
 </head>
 
 <body class="dark-mode">
-<div class="container mt-5 dark-mode">
-    <h1 class="text-center dark-mode">Deep Dive</h1>
+    <div class="container mt-5 dark-mode">
+        <h1 class="text-center dark-mode">Deep Dive</h1>
 
-    <!-- Aufgabenstellung und Lösung -->
-    {% set show_task = true %}
-    {% for question in questions %}
-    {% if question.type == 'cloze' %}
-    {% set show_task = false %}
-    {% endif %}
-    {% endfor %}
-
-    {% if show_task %}
-    <div class="code-container my-4 dark-mode">
-        <h4 class="dark-mode">Aufgabenstellung</h4>
-        <p id="task-description" class="dark-mode"></p>
-        <h4 class="dark-mode">Lösungsvorschlag</h4>
-        <textarea id="task-solution" class="form-control dark-mode" readonly></textarea>
-    </div>
-    {% endif %}
-
-    <!-- Fragen -->
-    <h4 class="dark-mode">Deep Dive Fragen</h4>
-    {% for question in questions %}
-    <div class="question-container my-4 dark-mode">
+        <!-- Aufgabenstellung und Lösung -->
+        {% set show_task = true %}
+        {% for question in questions %}
         {% if question.type == 'cloze' %}
-        <p class="dark-mode">Frage {{ loop.index }}:</p>
-        <div>
-            {% for part in question.question.split(" ") %}
-            {% if part in ["{V1}", "{V2}", "{V3}", "{V4}"] %}
-            <input type="text" name="{{ part }}" class="form-control d-inline-block w-auto mx-1 dark-mode"
-                   placeholder="Eingabe">
+        {% set show_task = false %}
+        {% endif %}
+        {% endfor %}
+
+        {% if show_task %}
+        <div class="code-container my-4 dark-mode">
+            <h4 class="dark-mode">Aufgabenstellung</h4>
+            <p id="task-description" class="dark-mode"></p>
+            <h4 class="dark-mode">Lösungsvorschlag</h4>
+            <textarea id="task-solution" class="form-control dark-mode" readonly></textarea>
+        </div>
+        {% endif %}
+
+        <!-- Fragen -->
+        <h4 class="dark-mode">Deep Dive Fragen</h4>
+        {% for question in questions %}
+        <div class="question-container my-4 dark-mode">
+            {% if question.type == 'cloze' %}
+            <p class="dark-mode">Frage {{ loop.index }}:</p>
+            <div>
+                {% for part in question.question.split(" ") %}
+                {% if part in ["{V1}", "{V2}", "{V3}", "{V4}"] %}
+                <input type="text" name="{{ part }}" class="form-control d-inline-block w-auto mx-1 dark-mode"
+                    placeholder="Eingabe">
+                {% else %}
+                {{ part }}
+                {% endif %}
+                {% endfor %}
+            </div>
             {% else %}
-            {{ part }}
+            <p class="dark-mode">Frage {{ loop.index }}: {{ question.question }}</p>
+            {% if question.type == 'single_choice' %}
+            <div>
+                {% for option in question.options %}
+                <div class="form-check">
+                    <input class="form-check-input dark-mode" type="radio" name="answer{{ loop.index }}"
+                        id="answer{{ loop.index }}-{{ loop.index0 }}" value="{{ option }}">
+                    <label class="form-check-label dark-mode" for="answer{{ loop.index }}-{{ loop.index0 }}">
+                        {{ option }}
+                    </label>
+                </div>
+                {% endfor %}
+            </div>
+            {% elif question.type == 'multiple_choice' %}
+            <div>
+                {% for option in question.options %}
+                <div class="form-check">
+                    <input class="form-check-input dark-mode" type="checkbox" name="answer{{ loop.index }}[]"
+                        id="answer{{ loop.index }}-{{ loop.index0 }}" value="{{ option }}">
+                    <label class="form-check-label dark-mode" for="answer{{ loop.index }}-{{ loop.index0 }}">
+                        {{ option }}
+                    </label>
+                </div>
+                {% endfor %}
+            </div>
+            {% elif question.type == 'code' %}
+            <textarea id="answer{{ loop.index }}" name="code_answer{{ loop.index }}"
+                class="form-control dark-mode"></textarea>
+            {% else %}
+            <input type="text" id="answer{{ loop.index }}" class="form-control dark-mode">
             {% endif %}
-            {% endfor %}
+            {% endif %}
+            <button class="btn btn-dark-mode mt-2 submit-button" data-index="{{ loop.index0 }}">Submit</button>
+            <p id="feedback{{ loop.index }}" class="mt-2 dark-mode"></p>
         </div>
-        {% else %}
-        <p class="dark-mode">Frage {{ loop.index }}: {{ question.question }}</p>
-        {% if question.type == 'single_choice' %}
-        <div>
-            {% for option in question.options %}
-            <div class="form-check">
-                <input class="form-check-input dark-mode" type="radio" name="answer{{ loop.index }}"
-                       id="answer{{ loop.index }}-{{ loop.index0 }}" value="{{ option }}">
-                <label class="form-check-label dark-mode" for="answer{{ loop.index }}-{{ loop.index0 }}">
-                    {{ option }}
-                </label>
-            </div>
-            {% endfor %}
-        </div>
-        {% elif question.type == 'multiple_choice' %}
-        <div>
-            {% for option in question.options %}
-            <div class="form-check">
-                <input class="form-check-input dark-mode" type="checkbox" name="answer{{ loop.index }}[]"
-                       id="answer{{ loop.index }}-{{ loop.index0 }}" value="{{ option }}">
-                <label class="form-check-label dark-mode" for="answer{{ loop.index }}-{{ loop.index0 }}">
-                    {{ option }}
-                </label>
-            </div>
-            {% endfor %}
-        </div>
-        {% else %}
-        <input type="text" id="answer{{ loop.index }}" class="form-control dark-mode">
-        {% endif %}
-        {% endif %}
-        <button class="btn btn-dark-mode mt-2 submit-button" data-index="{{ loop.index0 }}">Submit</button>
-        <p id="feedback{{ loop.index }}" class="mt-2 dark-mode"></p>
+        {% endfor %}
     </div>
-    {% endfor %}
-</div>
 
-<button id="floating-button" class="floating-button" onclick="togglePopupMenu()">
-    <span class="navbar-toggler-icon"></span>
-</button>
-<div id="popup-menu" class="popup-menu">
-    <a href="/task/task1">Task 1</a>
-    <a href="/task/task2">Task 2</a>
-    <a href="/task/task3">Task 3</a>
-    <a href="/task/task4">Task 4</a>
-    <a href="/task/task5">Task 5</a>
-    <a href="/assessment">Assessment</a>
-</div>
+    <button id="floating-button" class="floating-button" onclick="togglePopupMenu()">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div id="popup-menu" class="popup-menu">
+        <a href="/task/task1">Task 1</a>
+        <a href="/task/task2">Task 2</a>
+        <a href="/task/task3">Task 3</a>
+        <a href="/task/task4">Task 4</a>
+        <a href="/task/task5">Task 5</a>
+        <a href="/assessment">Assessment</a>
+    </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.6/codemirror.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.6/mode/python/python.min.js"></script>
-<script src="/static/js/deep-dive.js"></script>
-<input type="hidden" id="task-id" value="{{ task_id }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.6/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.6/mode/python/python.min.js"></script>
+    <script src="/static/js/deep-dive.js"></script>
+    <input type="hidden" id="task-id" value="{{ task_id }}">
 </body>
 
 </html>

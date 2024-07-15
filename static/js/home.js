@@ -15,12 +15,13 @@ document.addEventListener("DOMContentLoaded", function() {
         document.getElementById('loading-circle').style.display = 'none';
     }
 
-    document.getElementById('submit-button').addEventListener('click', function() {
+    document.getElementById('get-feedback-button').addEventListener('click', function() {
         var solution = editor.getValue();
         var taskId = document.getElementById('task-id').value;
 
         showLoading();
 
+        // Submit Code
         fetch('/check-solution', {
             method: 'POST',
             headers: {
@@ -29,7 +30,7 @@ document.addEventListener("DOMContentLoaded", function() {
             body: JSON.stringify({ task_id: taskId, solution: solution }),
         })
         .then(response => response.json())
-            .then(data => {
+        .then(data => {
             hideLoading();
             if (data.correct) {
                 document.getElementById('feedback').textContent = 'Korrekt!';
@@ -48,16 +49,14 @@ document.addEventListener("DOMContentLoaded", function() {
             apiFeedback.textContent = data.feedback;
             apiFeedback.style.display = 'block';
         });
-    });
 
-    document.getElementById('run-button').addEventListener('click', function() {
-        var code = editor.getValue();
+        // Run Code
         fetch('/run-code', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ code: code }),
+            body: JSON.stringify({ code: solution }),
         })
         .then(response => response.json())
         .then(data => {

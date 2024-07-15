@@ -102,16 +102,23 @@ def generate_feedback_questions(task_id):
             generated_questions.append({
                 "question": question_text,
                 "type": question["type"],
-                "answer": question["answer"]        
+                "answer": question["answer"]
             })
         elif question["type"] == "cloze":
             generated_questions.append({
                 "question": question_text,
                 "type": question["type"],
                 "answers": question["answers"]
-            })    
+            })
+        elif question["type"] == "code":
+            generated_questions.append({
+                "question": question_text,
+                "type": question["type"],
+                "answer": question["answer"]
+            })   
     generated_feedback[task_id] = generated_questions  # Speichern der generierten Fragen und Antworten
     return generated_questions
+
 
 def update_feedback(user, task_id, question_index, is_correct, score, max_score):
     # Beispielhafte Logik der Funktion
@@ -159,21 +166,32 @@ def check_deep_dive_answer():
     question_data = generated_feedback[task_id][question_number]
     correct_answers = question_data.get('answers')
     correct_answer = question_data.get('correct_answer')
+    answer = question_data.get('answer')
     question_type = question_data['type']
 
+    
+    if question_type in ["freitext", "cloze", "single_choice"]:
+        if isinstance(user_answer, str) and not user_answer.strip():
+            return jsonify(correct=False, correct_answers=None)
+    elif question_type == "multiple_choice":
+        if isinstance(user_answer, list) and not user_answer:
+            return jsonify(correct=False, correct_answers=None)
+
     if question_type == "freitext":
+        request_message = f"Check the input for its content against the provided answer and determine if it matches in terms of content. If it matches, respond with 'Correct'. Otherwise, respond with 'Incorrect'.\n\nQuestion: {question_data['question']}\nUser Answer: {user_answer}\nExpected Answer: {answer}"
         response = openai.ChatCompletion.create(
-            model="gpt-4",
+            model="gpt-4o",
             messages=[
                 {"role": "system", "content": "You are a helpful assistant."},
-                {"role": "user", "content": f"Evaluate the following answer for correctness:\nQuestion: {question_data['question']}\nAnswer: {user_answer}\nCorrect Answer: {correct_answers}\nRespond with 'Correct' or 'Incorrect'."}
+                {"role": "user", "content": request_message}
             ]
         )
-        is_correct = response['choices'][0]['message']['content'].strip() == "Correct"
+        model_response = response['choices'][0]['message']['content'].strip()
+        is_correct = model_response == "Correct"
     elif question_type == "single_choice":
         is_correct = user_answer == correct_answer
     elif question_type == "multiple_choice":
-        correct_answer_set = set(correct_answers)
+        correct_answer_set = set(correct_answer.split(', '))
         user_answer_set = set(user_answer)
         is_correct = user_answer_set == correct_answer_set
     elif question_type == "cloze":
@@ -187,12 +205,13 @@ def check_deep_dive_answer():
             else:
                 is_correct = False
                 break
+    elif question_type == "code":
+        is_correct = check_code(task_id, user_answer)
 
     # Use LA_manager to increment submission count
     LA_manager.update_feedback("test_user", task_id, question_number + 1, is_correct, 1)
 
     return jsonify(correct=is_correct, correct_answers=correct_answers)
-
 
 
 @app.route('/task-details/<task_id>', methods=['GET'])
