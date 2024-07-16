@@ -122,11 +122,6 @@ deepdive_questions = {
                 "answer": "Die Liste `gerade_zahlen` wird nur die ungeraden Zahlen aus der ursprünglichen Liste `zahlen` enthalten."
             },
             {
-                "template": "Wie könnte man die Aufgabe lösen, wenn man kein Listenverständnis verwenden möchte?",
-                "type": "code",
-                "answer": "gerade_zahlen = []\nfor x in zahlen:\n    if x % 2 == 0:\n        gerade_zahlen.append(x)"
-            },
-            {
                 "template": "In welchem Fall könnte die Liste `gerade_zahlen` leer sein?",
                 "type": "multiple_choice",
                 "correct_answer": ["b) {V2}", "d) {V4}"],
@@ -211,11 +206,6 @@ deepdive_questions = {
                     "b) Der Code wird einen Fehler werfen, weil `range(1, 101)` eine ungültige Syntax ist.",
                     "d) Die Summe wird korrekt berechnet, da `range(1, 100)` die Zahlen von 1 bis 99 umfasst."
                 ]
-            },
-            {
-                "template": "Wie könnte man die Aufgabe mit einer List Comprehension lösen?",
-                "type": "code",
-                "answer": "summe = sum([i for i in range(1, 101)])\nprint(summe)"
             },
             {
                 "template": "In welchem Fall könnte die Variable `summe` 0 bleiben?",
@@ -324,11 +314,6 @@ deepdive_questions = {
                 }
             },
             {
-                "template": "Wie könnte man die Anzahl der Wörter ohne die `split` Methode zählen?",
-                "type": "code",
-                "answer": "anzahl_woerter = 0\nin_wort = False\nfor char in text:\n    if char.isspace():\n        in_wort = False\n    elif not in_wort:\n        in_wort = True\n        anzahl_woerter += 1\n\nprint(anzahl_woerter)"
-            },
-            {
                 "template": "In welchem Fall könnte `anzahl_woerter` 1 sein, auch wenn der String mehrere Wörter enthält?",
                 "type": "multiple_choice",
                 "correct_answer": ["a) {V1}","d) {V4}"],
@@ -408,11 +393,6 @@ deepdive_questions = {
                 "template": "Was passiert, wenn `n = 1` gesetzt wird?",
                 "type": "freitext",
                 "answer": "Die Ausgabe wird `[0]` sein, da nur die erste Zahl der Fibonacci-Folge berechnet wird."
-            },
-            {
-                "template": "Wie könnte man die Aufgabe mit einer rekursiven Funktion lösen?",
-                "type": "code",
-                "answer": "def fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        seq = fibonacci(n-1)\n        seq.append(seq[-1] + seq[-2])\n        return seq\n\nprint(fibonacci(10))"
             },
             {
                 "template": "In welchem Fall könnte die Fibonacci-Folge endlos weitergehen?",
