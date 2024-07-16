@@ -225,9 +225,9 @@ deepdive_questions = {
                 "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Summe der Zahlen berechnet: Der Code verwendet eine Schleife, die von {V1} bis {V2} läuft. Innerhalb der Schleife wird jede Zahl zur Variablen {V3} addiert. Am Ende enthält die Variable {V3} die Summe aller Zahlen von {V1} bis {V2} .",
                 "type": "cloze",
                 "answers": {
-                    "V1": ["1", "eins"],
-                    "V2": ["100", "einhundert"],
-                    "V3": ["summe", "total"]
+                    "V1": ["1", "eins", "Eins"],
+                    "V2": ["100", "einhundert", "Einhundert"],
+                    "V3": ["summe", "Summe"]
                 }
             }
             # Weitere Feedbackfragen können hier hinzugefügt werden
@@ -335,8 +335,8 @@ deepdive_questions = {
                 "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Anzahl der Wörter berechnet: Der Code verwendet die `split`-Funktion, um den String in {V1} zu teilen. Anschließend wird die Länge der resultierenden Liste mit `len()` berechnet, um die {V2} zu ermitteln.",
                 "type": "cloze",
                 "answers": {
-                    "V1": ["Wörter", "Teile"],
-                    "V2": ["Anzahl der Wörter", "Anzahl der Teile"]
+                    "V1": ["Wörter", "Teile", "wörter", "teile"],
+                    "V2": ["Anzahl der Wörter", "Anzahl der Teile", "Anzahl Wörter", "anzahl wörter", "anzahl Wörter", "anzahl der Wörter"]
                 }
             }
             # Weitere Feedbackfragen können hier hinzugefügt werden
