@@ -123,7 +123,7 @@ deepdive_questions = {
             },
             {
                 "template": "Wie könnte man die Aufgabe lösen, wenn man kein Listenverständnis verwenden möchte?",
-                "type": "freitext",
+                "type": "code",
                 "answer": "gerade_zahlen = []\nfor x in zahlen:\n    if x % 2 == 0:\n        gerade_zahlen.append(x)"
             },
             {
@@ -214,7 +214,7 @@ deepdive_questions = {
             },
             {
                 "template": "Wie könnte man die Aufgabe mit einer List Comprehension lösen?",
-                "type": "freitext",
+                "type": "code",
                 "answer": "summe = sum([i for i in range(1, 101)])\nprint(summe)"
             },
             {
@@ -325,7 +325,7 @@ deepdive_questions = {
             },
             {
                 "template": "Wie könnte man die Anzahl der Wörter ohne die `split` Methode zählen?",
-                "type": "freitext",
+                "type": "code",
                 "answer": "anzahl_woerter = 0\nin_wort = False\nfor char in text:\n    if char.isspace():\n        in_wort = False\n    elif not in_wort:\n        in_wort = True\n        anzahl_woerter += 1\n\nprint(anzahl_woerter)"
             },
             {
@@ -411,7 +411,7 @@ deepdive_questions = {
             },
             {
                 "template": "Wie könnte man die Aufgabe mit einer rekursiven Funktion lösen?",
-                "type": "freitext",
+                "type": "code",
                 "answer": "def fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        seq = fibonacci(n-1)\n        seq.append(seq[-1] + seq[-2])\n        return seq\n\nprint(fibonacci(10))"
             },
             {

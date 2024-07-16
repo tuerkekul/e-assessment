@@ -34,7 +34,7 @@
                         "Attempts": 49
                     }
                 ],
-                "TimeTaken": 3228.238784917831
+                "TimeTaken": 3237.7707849178305
             },
             "task2": {
                 "Questions": [
@@ -60,8 +60,13 @@
                     },
                     {
                         "QuestionID": 4,
+                        "Response": true,
+                        "Attempts": 7
+                    },
+                    {
+                        "QuestionID": 5,
                         "Response": false,
-                        "Attempts": 2
+                        "Attempts": 1
                     }
                 ],
                 "TimeTaken": 319.23578491783144
@@ -70,6 +75,26 @@
                 "Questions": [
                     {
                         "QuestionID": 0,
+                        "Response": false,
+                        "Attempts": 1
+                    },
+                    {
+                        "QuestionID": 1,
+                        "Response": true,
+                        "Attempts": 3
+                    },
+                    {
+                        "QuestionID": 2,
+                        "Response": true,
+                        "Attempts": 3
+                    },
+                    {
+                        "QuestionID": 4,
+                        "Response": true,
+                        "Attempts": 2
+                    },
+                    {
+                        "QuestionID": 5,
                         "Response": false,
                         "Attempts": 1
                     }
@@ -102,6 +127,36 @@
                         "QuestionID": 4,
                         "Response": true,
                         "Attempts": 12
+                    }
+                ],
+                "TimeTaken": 0
+            },
+            "task4": {
+                "Questions": [
+                    {
+                        "QuestionID": 1,
+                        "Response": true,
+                        "Attempts": 5
+                    },
+                    {
+                        "QuestionID": 2,
+                        "Response": true,
+                        "Attempts": 1
+                    },
+                    {
+                        "QuestionID": 4,
+                        "Response": true,
+                        "Attempts": 5
+                    },
+                    {
+                        "QuestionID": 5,
+                        "Response": true,
+                        "Attempts": 7
+                    },
+                    {
+                        "QuestionID": 0,
+                        "Response": true,
+                        "Attempts": 4
                     }
                 ],
                 "TimeTaken": 0
