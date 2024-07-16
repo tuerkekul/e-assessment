@@ -122,6 +122,15 @@
             </div>
             {% endfor %}
         </div>
+        {% elif question.type == 'code' %}
+        <textarea id="answer{{ loop.index }}" name="code_answer{{ loop.index }}"
+                  class="form-control dark-mode"></textarea>
+        {% else %}
+        <input type="text" id="answer{{ loop.index }}" class="form-control dark-mode">
+        {% endif %}
+        {% endif %}
+        <button class="btn btn-dark-mode mt-2 submit-button" data-index="{{ loop.index0 }}">Submit</button>
+        <p id="feedback{{ loop.index }}" class="mt-2 dark-mode"></p>
     </div>
     {% endfor %}
 </div>
