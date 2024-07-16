@@ -6,7 +6,7 @@
                     {
                         "QuestionID": 0,
                         "Response": true,
-                        "Attempts": 49
+                        "Attempts": 52
                     },
                     {
                         "QuestionID": 1,
@@ -34,7 +34,7 @@
                         "Attempts": 49
                     }
                 ],
-                "TimeTaken": 3237.7707849178305
+                "TimeTaken": 3794.1097849178304
             },
             "task2": {
                 "Questions": [
