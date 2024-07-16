@@ -65,7 +65,7 @@ def get_feedback(task_id, user_code):
         model="gpt-4o",
         messages=[
             {"role": "system",
-             "content": "You are a helpful assistant. Answer in German. Give short feedback answers. Don't be too strict with the feedback, the target group is students. Answer with text only and without code blocks. If the answer is wrong, don't say the correct answer directly, but give a hint."},
+             "content": "You are a helpful assistant. Answer in German. Give short feedback answers. Don't be too strict with the feedback, the target group is students. Answer with text only and without code blocks. If the answer is wrong, don't say the correct answer directly, but give a hint. Make sure that the placeholder is completely replaced and that no traces of, for example, *DeineTestzahl* remain in the final code."},
             {"role": "user",
              "content": f"Provide feedback on the following code:\nTask: {task['description']}\nCode:\n{user_code}"}
         ]
@@ -181,7 +181,7 @@ def check_deep_dive_answer():
             return jsonify(correct=False, correct_answers=None)
 
     if question_type == "freitext":
-        request_message = f"Check the input for its content against the provided answer and determine if it matches in terms of content. If it matches, respond with 'Correct'. Otherwise, respond with 'Incorrect'.\n\nQuestion: {question_data['template']}\nUser Answer: {user_answer}\nExpected Answer: {answer}"
+        request_message = f"Check the input for its content against the provided answer and determine if it matches in terms of content. If it matches, respond with 'Correct'. Otherwise, respond with 'Incorrect'.\n\nQuestion: {question_data['question']}\nUser Answer: {user_answer}\nExpected Answer: {answer}"
         response = openai.ChatCompletion.create(
             model="gpt-4o",
             messages=[

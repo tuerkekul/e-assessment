@@ -1,13 +1,13 @@
 # Aufgaben und Lösung
 tasks = {
     "task1": {
-        "description": "Passe den Code an den Stellen mit einem Stern (*) an, sodass eine eingegebene Zahl bei *DeineTestzahl* nach mathematischem Verständnis in gerade und ungerade Zahlen eindeutig zugewiesen wird.",
-        "code": "Zahl = *DeineTestzahl* \nif (****):\n print(\"Deine Zahl ist gerade:\", Zahl)\nelif (****):\n print(\"Deine Zahl ist ungerade:\", Zahl)\nelse:\n print(\"Fehler! Hast du eine Zahl eingegeben?\")",
-        "solution": "Zahl = *DeineTestzahl*\nif (Zahl % 2 == 0):\n print(\"Deine Zahl ist gerade:\", Zahl)\nelif (Zahl % 2 == 1):\n print(\"Deine Zahl ist ungerade:\", Zahl)\nelse:\n print(\"Fehler! Hast du eine Zahl eingegeben?\")"
+        "description": "Passen Sie den Code an den Stellen mit einem Stern (*) an, sodass eine eingegebene Zahl bei *DeineTestzahl* nach mathematischem Verständnis in gerade und ungerade Zahlen eindeutig zugewiesen wird.\nHinweis: Es wird davon ausgegangen, dass *DeineTestzahl* eine positive ganze Zahl ist.",
+        "code": "Zahl = *DeineTestzahl*\nif (****):\n    print(\"Deine Zahl ist gerade:\", Zahl)\nelse:\n    print(\"Deine Zahl ist ungerade:\", Zahl)",
+        "solution": "Zahl = *DeineTestzahl*\nif (Zahl % 2 == 0):\n    print(\"Deine Zahl ist gerade:\", Zahl)\nelse:\n    print(\"Deine Zahl ist ungerade:\", Zahl)"
     },
     "task2": {
         "description": "Passe den Code so an, dass er nur die geraden Zahlen aus der Liste zahlen filtert und in gerade_zahlen speichert.",
-        "code": "zahlen = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\ngerade_zahlen = [x for x in zahlen if *BEDINGUNG*]",
+        "code": "zahlen = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\ngerade_zahlen = [x for x in zahlen if *BEDINGUNG*]\nprint(gerade_zahlen)",
         "solution": "zahlen = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\ngerade_zahlen = [x for x in zahlen if x % 2 == 0]\nprint(gerade_zahlen)"
     },
     "task3": {

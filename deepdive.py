@@ -15,7 +15,6 @@ deepdive_questions = {
                     "V1": [
                         "Rest einer Division",
                         "Restwert einer Berechnung",
-                        "Ergebnis der Modulo-Operation"
                     ],
                     "V2": [
                         "Division",
@@ -28,16 +27,15 @@ deepdive_questions = {
                         "Faktor"
                     ],
                     "V4": [
-                        "Potenzierung",
                         "Exponent",
                         "Potenz"
                     ]
                 }
             },
             {
-                "template": "Angenommen, {V1} in deiner Lösung ist 2. Was passiert, wenn in der ersten if Abfrage (2 % 2 == 1) und in der elif Abfrage (2 % 2 == 0) steht?",
+                "template": "Angenommen, {V1} in deiner Lösung ist 2. Was passiert, wenn man die Reihenfolge der Bedingungen if (2 % 2 == 1) und elif (2 % 2 == 0) tauscht?",
                 "type": "freitext",
-                "answer": "Der Code bleibt funktional gleich, da die Bedingungen lediglich vertauscht werden. if prüft auf ungerade Zahlen und elif auf gerade Zahlen.",
+                "answer": "Der Output bleibt gleich, da die Bedingungen lediglich vertauscht werden. Das Verhalten des Codes ändert sich dadurch nicht.",
                 "variables": {
                     "V1": ["die Zahl", "die Nummer", "der Wert"]
                 }
@@ -48,39 +46,27 @@ deepdive_questions = {
                 "answer": "`Zahl` fungiert als Eingabevariable, die überprüft wird, ob sie gerade oder ungerade ist."
             },
             {
-                "template": "In welchem Fall könnte der Fehler 'Fehler! Hast du eine Zahl eingegeben?' ausgegeben werden?",
+                "template": "Was ist das Ergebnis von 14 % 12?",
                 "type": "single_choice",
-                "correct_answer": "d) Sowohl a als auch b sind korrekt.",
+                "correct_answer": "a) 2",
                 "wrong_answers": [
-                    "a) {V1}",
-                    "b) {V2}",
-                    "c) {V3}"
+                    "b) {V4}",
+                    "c) {V5}",
+                    "d) {V6}"
                 ],
                 "variables": {
-                    "V1": [
-                        "Wenn die eingegebene Zahl keine ganze Zahl ist (z.B. eine Kommazahl).",
-                        "Wenn die eingegebene Zahl eine Zeichenkette ist.",
-                        "Wenn die eingegebene Zahl eine leere Zeichenkette ist."
-                    ],
-                    "V2": [
-                        "Wenn keine Zahl eingegeben wird.",
-                        "Wenn die Zahl fehlt.",
-                        "Wenn der Benutzer nichts eingibt."
-                    ],
-                    "V3": [
-                        "Wenn die Zahl negativ ist.",
-                        "Wenn die Zahl null ist.",
-                        "Wenn die Zahl ein großes Format hat."
-                    ]
+                    "V4": ["0", "1", "3"],  
+                    "V5": ["1", "3", "4"],  
+                    "V6": ["3", "4", "5"]   
                 }
             },
             {
                 "template": "Fülle die Lücken im folgenden Text aus, um den Ablauf des Codes zu erklären: Der Code prüft, ob {V1} gerade oder ungerade ist. Wenn die {V1} durch {V2} ohne Rest teilbar ist, wird sie als gerade Zahl erkannt. Andernfalls wird sie als {V3} erkannt.",
                 "type": "cloze",
                 "answers": {
-                    "V1": ["die eingegebene Zahl", "die eingegebene Nummer", "der eingegebene Wert"],
+                    "V1": ["die eingegebene Zahl", "die eingegebene Nummer", "der eingegebene Wert", "Zahl", "zahl", "die Zahl"],
                     "V2": ["2", "zwei"],
-                    "V3": ["ungerade", "nicht gerade"]
+                    "V3": ["ungerade", "nicht gerade", "Ungerade", "Nicht gerade"]
                 }
             }
             # Weitere Feedbackfragen können hier hinzugefügt werden
@@ -156,8 +142,8 @@ deepdive_questions = {
                 "template": "Fülle die Lücken im folgenden Text aus: Der Code verwendet das Listenverständnis, um nur die {V1} Zahlen aus der Liste `zahlen` zu filtern und sie in der Liste `gerade_zahlen` zu speichern. Dies wird erreicht, indem überprüft wird, ob eine Zahl durch {V2} teilbar ist.",
                 "type": "cloze",
                 "answers": {
-                    "V1": ["geraden", "ungeraden"],
-                    "V2": ["2", "zwei"]
+                    "V1": ["geraden", "Geraden"],
+                    "V2": ["2", "zwei", "Zwei"]
                 }
             }
             # Weitere Feedbackfragen können hier hinzugefügt werden
