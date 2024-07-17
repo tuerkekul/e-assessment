@@ -98,7 +98,7 @@ deepdive_questions = {
                     "V4": [
                         "Erstellt eine neue Liste durch Löschen von Variablen.",
                         "Erstellt eine neue Liste durch Teilen der Liste in kleinere Teile.",
-                        "Erstellt eine neue Liste durch das Ersetzen von Elementen."
+                        "Erstellt eine neue Liste durch das Ersetzen von Variablen."
                     ]
                 }
             },
@@ -117,9 +117,9 @@ deepdive_questions = {
                 ],
                 "variables": {
                     "V1": [
-                        "Wenn `zahlen` nur eine ungerade Zahl enthält.",
-                        "Wenn alle Zahlen in `zahlen` ungerade und größer als 10 sind.",
-                        "Wenn alle Zahlen in `zahlen` negativ sind."
+                        "Wenn `zahlen` nur eine gerade Zahl enthält.",
+                        "Wenn alle Zahlen in `zahlen` gerade und größer als 10 sind.",
+                        "Wenn alle Zahlen in `zahlen` die Primzahlen bis 10 sind."
                     ],
                     "V2": [
                         "Wenn `zahlen` leer ist.",
@@ -184,40 +184,65 @@ deepdive_questions = {
                 }
             },
             {
-                "template": "Was passiert, wenn `range(1, 101)` anstelle von `range(1, 100)` verwendet wird?",
+                "template": "Was passiert, wenn `range(1, 100)` anstelle von `range(1, 101)` verwendet wird?",
                 "type": "single_choice",
-                "correct_answer": "c) Die Summe wird korrekt berechnet, da `range(1, 101)` die Zahlen von 1 bis 100 umfasst.",
-                "wrong_answers": [
-                    "a) Die Summe wird nicht korrekt berechnet, da `range(1, 101)` die Zahlen von 1 bis 101 umfasst.",
-                    "b) Der Code wird einen Fehler werfen, weil `range(1, 101)` eine ungültige Syntax ist.",
-                    "d) Die Summe wird korrekt berechnet, da `range(1, 100)` die Zahlen von 1 bis 99 umfasst."
-                ]
-            },
-            {
-                "template": "In welchem Fall könnte die Variable `summe` 0 bleiben?",
-                "type": "single_choice",
-                "correct_answer": "d) Sowohl a als auch b sind korrekt.",
+                "correct_answer": "c) {V3}",
                 "wrong_answers": [
                     "a) {V1}",
                     "b) {V2}",
-                    "c) {V3}"
+                    "d) {V4}"
+                ],
+                "variables": {
+                    "V1": [
+                        "Es wird ein anderer Bereich abgedeckt, da `range(1, 100)` die Zahlen von 1 bis 99 umfasst.",
+                        "Es wird ein anderer Bereich abgedeckt, da `range(1, 100)` die Zahlen von 1 bis 98 umfasst.",
+                        "Es wird ein anderer Bereich abgedeckt, da `range(1, 100)` die Zahlen von 1 bis 97 umfasst."
+                    ],
+                    "V2": [
+                        "Der Code wird einen Fehler werfen, weil `range(1, 100)` eine ungültige Syntax ist.",
+                        "Der Code wird einen Fehler werfen, weil `range(1, 100)` eine falsche Syntax ist.",
+                        "Der Code wird einen Fehler werfen, weil `range(1, 100)` eine nicht erlaubte Syntax ist."
+                    ],
+                    "V3": [
+                        "Es wird ein anderer Bereich abgedeckt, da `range(1, 100)` die Zahlen von 1 bis einschließlich 99 umfasst.",
+                        "Es wird ein anderer Bereich abgedeckt, da `range(1, 100)` alle Zahlen von 1 bis 99 beinhaltet.",
+                        "Es wird ein anderer Bereich abgedeckt, da `range(1, 100)` von 1 bis 99 geht."
+                    ],
+                    "V4": [
+                        "Es wird derselbe Bereich abgedeckt, da `range(1, 101)` die Zahlen von 1 bis 100 umfasst.",
+                        "Es wird derselbe Bereich abgedeckt, da `range(1, 101)` alle Zahlen von 1 bis 100 beinhaltet.",
+                        "Es wird derselbe Bereich abgedeckt, da `range(1, 101)` von 1 bis 100 geht."
+                    ]
+                }
+            },
+            {
+                "template": "In welchem Fall könnte die Variable `summe` 0 bleiben?",
+                "type": "multiple_choice",
+                "correct_answer": ["a) {V1}", "b) {V2}"],
+                "wrong_answers": [
+                    "c) {V3}",
+                    "d) {V4}"
                 ],
                 "variables": {
                     "V1": [
                         "Wenn der Startwert der `range` Funktion größer ist als der Endwert.",
-                        "Wenn die `range` Funktion falsch verwendet wird.",
-                        "Wenn keine Schleife verwendet wird.",
-                        
+                        "Wenn die `range` Funktion falsch verwendet wird und keine Werte liefert.",
+                        "Wenn keine Schleife verwendet wird und die Summe nicht initialisiert wird."
                     ],
                     "V2": [
                         "Wenn `range(0, 0)` verwendet wird.",
-                        "Wenn die Schleife nicht korrekt iteriert.",
-                        "Wenn die `range` Funktion keine Werte enthält."
+                        "Wenn die Schleife nicht korrekt iteriert und keine Werte verarbeitet.",
+                        "Wenn die `range` Funktion keine Werte liefert."
                     ],
                     "V3": [
                         "Wenn die `range` Funktion negative Werte enthält.",
                         "Wenn die `range` Funktion nur einen Wert enthält.",
-                        "Wenn die range Funktion positive Werte enthält."
+                        "Wenn die `range` Funktion positive Werte enthält."
+                    ],
+                    "V4": [
+                        "Wenn die `range` Funktion eine große Anzahl von Werten enthält.",
+                        "Wenn die `range` Funktion ungerade Werte enthält.",
+                        "Wenn die `range` Funktion Werte im Dezimalbereich enthält."
                     ]
                 }
             },
