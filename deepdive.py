@@ -168,8 +168,8 @@ deepdive_questions = {
                     ],
                     "V2": [
                         "Generiert eine Liste von Zahlen.",
-                        "Generiert eine Reihe von Zahlen.",
-                        "Generiert eine Abfolge von Zahlen."
+                        "Generiert einen String von Zahlen.",
+                        "Generiert eine Liste von Zeichen."
                     ],
                     "V3": [
                         "Generiert einen String von Zahlen.",
@@ -177,9 +177,9 @@ deepdive_questions = {
                         "Generiert eine Zeichenkette von Zahlen."
                     ],
                     "V1": [
-                        "Generiert ein Dictionary von Zahlen.",
+                        "Generiert eine Tabelle von Zahlen.",
                         "Generiert ein Wörterbuch von Zahlen.",
-                        "Generiert eine Zuordnung von Zahlen."
+                        "Generiert ein Array von Zahlen."
                     ]
                 }
             },
