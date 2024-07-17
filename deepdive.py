@@ -33,9 +33,9 @@ deepdive_questions = {
                 }
             },
             {
-                "template": "Angenommen, {V1} in deiner Lösung ist 2. Was passiert, wenn man die Reihenfolge der Bedingungen if (2 % 2 == 1) und elif (2 % 2 == 0) tauscht?",
+                "template": "Angenommen, {V1} in deiner Lösung ist 2. Wie wäre der Output, wenn in der if-Bedingung (Zahl % 2 == 1) stehen würde?",
                 "type": "freitext",
-                "answer": "Der Output bleibt gleich, da die Bedingungen lediglich vertauscht werden. Das Verhalten des Codes ändert sich dadurch nicht.",
+                "answer": "Deine Zahl ist ungerade: 2",
                 "variables": {
                     "V1": ["die Zahl", "der Variablenwert", "der Wert der Variablen"]
                 }
@@ -56,15 +56,15 @@ deepdive_questions = {
                 ],
                 "variables": {
                     "V4": ["0", "1", "3"],  
-                    "V5": ["1", "3", "4"],  
-                    "V6": ["3", "4", "5"]   
+                    "V5": ["11", "6", "14"],  
+                    "V6": ["12", "4", "5"]   
                 }
             },
             {
                 "template": "Fülle die Lücken im folgenden Text aus, um den Ablauf des Codes zu erklären: Der Code prüft, ob {V1} gerade oder ungerade ist. Wenn die {V1} durch {V2} ohne Rest teilbar ist, wird sie als gerade Zahl erkannt. Andernfalls wird sie als {V3} erkannt.",
                 "type": "cloze",
                 "answers": {
-                    "V1": ["die eingegebene Zahl", "die eingegebene Nummer", "der eingegebene Wert", "Zahl", "zahl", "die Zahl"],
+                    "V1": ["die eingegebene Zahl", "die eingegebene Nummer", "der eingegebene Wert", "Zahl", "zahl", "die Zahl", "die zahl"],
                     "V2": ["2", "zwei"],
                     "V3": ["ungerade", "nicht gerade", "Ungerade", "Nicht gerade"]
                 }
