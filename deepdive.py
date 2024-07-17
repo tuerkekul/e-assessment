@@ -3,7 +3,7 @@ deepdive_questions = {
     "task1": {
         "questions": [
             {
-                "template": "Was bedeutet % (Modulo)?",
+                "template": "Was gibt die Modulo-Operation (%) zurück?",
                 "type": "single_choice",
                 "correct_answer": "a) {V1}",
                 "wrong_answers": [
@@ -13,17 +13,17 @@ deepdive_questions = {
                 ],
                 "variables": {
                     "V1": [
-                        "Rest einer Division",
+                        "Rest einer ganzzahligen Division",
                         "Restwert einer Berechnung",
                     ],
                     "V2": [
-                        "Division",
-                        "Teilung",
+                        "Das Ergebnis einer Division",
+                        "Teilung zweier Zahlen",
                         "Quotient einer Division"
                     ],
                     "V3": [
-                        "Multiplikation",
-                        "Produkt",
+                        "Multiplikation zweier Zahlen",
+                        "Produkt zweier Zahlen",
                         "Faktor"
                     ],
                     "V4": [
@@ -37,7 +37,7 @@ deepdive_questions = {
                 "type": "freitext",
                 "answer": "Der Output bleibt gleich, da die Bedingungen lediglich vertauscht werden. Das Verhalten des Codes ändert sich dadurch nicht.",
                 "variables": {
-                    "V1": ["die Zahl", "die Nummer", "der Wert"]
+                    "V1": ["die Zahl", "der Variablenwert", "der Wert der Variablen"]
                 }
             },
             {
