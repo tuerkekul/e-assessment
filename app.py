@@ -65,7 +65,7 @@ def get_feedback(task_id, user_code):
         model="gpt-4o",
         messages=[
             {"role": "system",
-             "content": "You are a helpful assistant. Answer in German. Give short feedback answers. Don't be too strict with the feedback, the target group is students. Answer with text only and without code blocks. If the answer is wrong, don't say the correct answer directly, but give a hint. Make sure that the placeholder is completely replaced and that no traces of, for example, *DeineTestzahl* remain in the final code."},
+             "content": "You are a helpful assistant. Answer in German. Give short feedback answers. Don't be too strict with the feedback, the target group is students. Answer with text only and without code blocks. If the answer is wrong, don't say the correct answer directly, but give a hint. If you read *DeineTestzahl* in the solution, then this is just an example and has been replaced by the user with a number, so the value should be entered statically by the user."},
             {"role": "user",
              "content": f"Provide feedback on the following code:\nTask: {task['description']}\nCode:\n{user_code}"}
         ]

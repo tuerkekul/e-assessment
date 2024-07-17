@@ -272,8 +272,7 @@ deepdive_questions = {
                 "variables": {
                     "V3": [
                         "Trennt einen String in eine Liste von Teilstrings basierend auf einem Trennzeichen.",
-                        "Teilt einen String in mehrere Teilstrings auf.",
-                        "Zerlegt einen String in einzelne Wörter."
+                        "Teilt einen String in mehrere Teilstrings auf."
                     ],
                     "V2": [
                         "Fügt mehrere Strings zu einem zusammen.",
@@ -339,14 +338,12 @@ deepdive_questions = {
                         "Wenn der String keine Leerzeichen enthält, sondern andere Trennzeichen verwendet."
                     ],
                     "V2": [
-                        "Wenn der String nur ein Wort enthält.",
                         "Wenn der String nur Sonderzeichen enthält.",
                         "Wenn der String leer ist."
                     ],
                     "V3": [
                         "Wenn der String aus Zahlen besteht.",
-                        "Wenn der String durch Leerzeichen getrennte Sonderzeichen enthält.",
-                        "Wenn der String durch Tabs getrennte Wörter enthält."
+                        "Wenn der String durch Leerzeichen getrennte Sonderzeichen enthält."
                     ],
                     "V4": [
                         "Wenn das Trennzeichen falsch gewählt ist.",
@@ -402,7 +399,7 @@ deepdive_questions = {
             {
                 "template": "Was passiert, wenn `n = 1` gesetzt wird?",
                 "type": "freitext",
-                "answer": "Die Ausgabe wird `[0]` sein, da nur die erste Zahl der Fibonacci-Folge berechnet wird."
+                "answer": "Die Ausgabe wird `[0,1]` sein, da die for-Schleife nicht ausgeführt wird und die ursprüngliche Liste unverändert bleibt."
             },
             {
                 "template": "In welchem Fall könnte die Fibonacci-Folge endlos weitergehen?",
@@ -417,7 +414,7 @@ deepdive_questions = {
                     "V1": [
                         "Wenn keine Begrenzung für `n` gesetzt wird."
                         "Wenn `n` unendlich ist.",
-                        "Wenn `n` nicht gesetzt wird."
+                        "Wenn die Schleife bedingungslos weiterläuft."
                     ],
                     "V2": [
                         "Wenn `n` negativ ist.",
@@ -425,7 +422,6 @@ deepdive_questions = {
                         "Wenn `n` eins ist."
                     ],
                     "V3": [
-                        "Wenn `n` auf einen sehr hohen Wert gesetzt wird.",
                         "Wenn `n` auf einen sehr kleinen Wert gesetzt wird.",
                         "Wenn `n` auf null gesetzt wird."
                     ],
