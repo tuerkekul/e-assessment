@@ -75,7 +75,7 @@ deepdive_questions = {
     "task2": {
         "questions": [
             {
-                "template": "Was macht das Listenverständnis in Python?",
+                "template": "Was macht die Listen-Abstraktion in Python?",
                 "type": "single_choice",
                 "correct_answer": "a) {V1}",
                 "wrong_answers": ["b) {V2}", "c) {V3}", "d) {V4}"],
@@ -86,17 +86,17 @@ deepdive_questions = {
                         "Erstellt eine neue Liste durch Filtern eines bestehenden Iterables."
                     ],
                     "V2": [
-                        "Erstellt eine neue Liste durch Hinzufügen von Elementen.",
+                        "Erstellt eine neue Variable.",
                         "Erstellt eine neue Liste durch Duplizieren der Elemente.",
                         "Erstellt eine neue Liste durch das Umkehren der Reihenfolge der Elemente."
                     ],
                     "V3": [
                         "Erstellt eine neue Liste durch Sortieren einer bestehenden Liste.",
-                        "Erstellt eine neue Liste durch Entfernen von Elementen.",
+                        "Erstellt eine neue Liste durch das direkte entfernen von Elementen aus einer bestehenden Liste.",
                         "Erstellt eine neue Liste durch das Zusammenfügen mehrerer Listen."
                     ],
                     "V4": [
-                        "Erstellt eine neue Liste durch Löschen von Elementen.",
+                        "Erstellt eine neue Liste durch Löschen von Variablen.",
                         "Erstellt eine neue Liste durch Teilen der Liste in kleinere Teile.",
                         "Erstellt eine neue Liste durch das Ersetzen von Elementen."
                     ]
@@ -117,8 +117,8 @@ deepdive_questions = {
                 ],
                 "variables": {
                     "V1": [
-                        "Wenn `zahlen` nur eine Zahl enthält.",
-                        "Wenn alle Zahlen in `zahlen` größer als 10 sind.",
+                        "Wenn `zahlen` nur eine ungerade Zahl enthält.",
+                        "Wenn alle Zahlen in `zahlen` ungerade und größer als 10 sind.",
                         "Wenn alle Zahlen in `zahlen` negativ sind."
                     ],
                     "V2": [
