@@ -440,10 +440,10 @@ deepdive_questions = {
                 "template": "Fülle die Lücken im folgenden Text aus, um zu erklären, wie der Code die Fibonacci-Folge berechnet: Der Code startet mit den Zahlen {V1} und {V2} . Für jedes weitere Element der Sequenz wird die Summe der beiden vorhergehenden Zahlen berechnet, was durch den Ausdruck {V3} + {V4} erreicht wird.",
                 "type": "cloze",
                 "answers": {
-                    "V1": ["0", "null"],
-                    "V2": ["1", "eins"],
-                    "V3": ["fibonacci[i-1]", "fibonacci[i-1]"],
-                    "V4": ["fibonacci[i-2]", "fibonacci[i-2]"]
+                    "V1": ["0", "null","Null"],
+                    "V2": ["1", "eins","Eins"],
+                    "V3": ["fibonacci[i-1]", "fibonacci [i-1]", "Fibonacci[i-1]","Fibonacci [i-1]"],
+                    "V4": ["fibonacci[i-2]", "fibonacci [i-2]","Fibonacci[i-2]", "Fibonacci [i-2]"]
                 }
             }
             # Weitere Feedbackfragen können hier hinzugefügt werden
