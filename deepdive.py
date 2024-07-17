@@ -139,7 +139,7 @@ deepdive_questions = {
                 }
             },
             {
-                "template": "Fülle die Lücken im folgenden Text aus: Der Code verwendet das Listenverständnis, um nur die {V1} Zahlen aus der Liste `zahlen` zu filtern und sie in der Liste `gerade_zahlen` zu speichern. Dies wird erreicht, indem überprüft wird, ob eine Zahl durch {V2} teilbar ist.",
+                "template": "Fülle die Lücken im folgenden Text aus: Der Code verwendet das Listen-Abstraktion, um nur die {V1} Zahlen aus der Liste `zahlen` zu filtern und sie in der Liste `gerade_zahlen` zu speichern. Dies wird erreicht, indem überprüft wird, ob eine Zahl durch {V2} teilbar ist.",
                 "type": "cloze",
                 "answers": {
                     "V1": ["geraden", "Geraden"],
@@ -194,7 +194,7 @@ deepdive_questions = {
                 ],
                 "variables": {
                     "V1": [
-                        "Es wird ein anderer Bereich abgedeckt, da `range(1, 100)` die Zahlen von 1 bis 99 umfasst.",
+                        "Es wird ein anderer Bereich abgedeckt, da `range(1, 100)` die Zahlen von 1 bis 95 umfasst.",
                         "Es wird ein anderer Bereich abgedeckt, da `range(1, 100)` die Zahlen von 1 bis 98 umfasst.",
                         "Es wird ein anderer Bereich abgedeckt, da `range(1, 100)` die Zahlen von 1 bis 97 umfasst."
                     ],
@@ -227,11 +227,11 @@ deepdive_questions = {
                     "V1": [
                         "Wenn der Startwert der `range` Funktion größer ist als der Endwert.",
                         "Wenn die `range` Funktion falsch verwendet wird und keine Werte liefert.",
-                        "Wenn keine Schleife verwendet wird und die Summe nicht initialisiert wird."
+                        "Wenn der Bereich der range-Funktion keine Werte umfasst."
                     ],
                     "V2": [
                         "Wenn `range(0, 0)` verwendet wird.",
-                        "Wenn die Schleife nicht korrekt iteriert und keine Werte verarbeitet.",
+                        "Wenn die Schleife aufgrund eines leeren Bereichs der range-Funktion keine Werte verarbeitet.",
                         "Wenn die `range` Funktion keine Werte liefert."
                     ],
                     "V3": [
@@ -329,14 +329,13 @@ deepdive_questions = {
                 "type": "multiple_choice",
                 "correct_answer": ["a) {V1}","d) {V4}"],
                 "wrong_answers": [
-
                     "b) {V2}",
                     "c) {V3}"
                 ],
                 "variables": {
                     "V1": [
                         "Wenn der String keine Leerzeichen enthält.",
-                        "Wenn der String aus durch Kommata getrennten Wörtern besteht.",
+                        "Wenn der String durch Kommata getrennte Wörter enthält und keine Leerzeichen verwendet werden.",
                         "Wenn der String keine Leerzeichen enthält, sondern andere Trennzeichen verwendet."
                     ],
                     "V2": [
