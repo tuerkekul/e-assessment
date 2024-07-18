@@ -19,6 +19,7 @@ h1.dark-mode {
     border: 1px solid #555;
 }
 
+/* Standard Button Styles */
 .btn-dark-mode {
     background-color: #3a3a3a !important;
     color: #e0e0e0 !important;
@@ -37,6 +38,21 @@ h1.dark-mode {
     color: #ffffff !important;
     border: 1px solid #555 !important;
     box-shadow: none !important;
+}
+
+/* Disabled Button Styles */
+.btn-dark-mode:disabled {
+    background-color: #3a3a3a !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #555 !important;
+    cursor: not-allowed !important;
+}
+
+/* Disabled Button Hover Effect */
+.btn-dark-mode:disabled:hover {
+    background-color: #3a3a3a !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #555 !important;
 }
 
 .CodeMirror {

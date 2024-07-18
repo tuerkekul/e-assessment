@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 document.getElementById('feedback').textContent = 'Korrekt!';
                 document.getElementById('feedback').classList.add('text-success');
                 document.getElementById('feedback').classList.remove('text-danger');
-                document.getElementById('deep-dive-button').classList.remove('hidden');
+                document.getElementById('deep-dive-button').disabled = false;  // Aktivieren des Buttons
             } else {
                 document.getElementById('feedback').textContent = 'Falsch, bitte versuchen Sie es erneut.';
                 document.getElementById('feedback').classList.add('text-danger');
@@ -73,5 +73,6 @@ document.addEventListener("DOMContentLoaded", function() {
         document.getElementById('api-feedback').style.display = 'none'; // API Feedback ausblenden
         document.getElementById('written-feedback').textContent = ''; // Geschriebenes Feedback löschen
         document.getElementById('feedback').textContent = ''; // Feedback Text löschen
+        document.getElementById('deep-dive-button').disabled = true; // Button wieder deaktivieren
     });
 });
