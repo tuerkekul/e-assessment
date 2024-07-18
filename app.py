@@ -8,6 +8,7 @@ import time
 from tasks import tasks
 from deepdive import deepdive_questions
 import LA_manager
+import json
 
 app = Flask(__name__)
 openai.api_key = '***REMOVED***'
@@ -240,10 +241,21 @@ def run_code(data=None):
 
 @app.route('/update-time', methods=['POST'])
 def update_time():
-    data = request.get_json()
+
+    print(f"Request Headers: {request.headers}")
+    print(f"Request Data: {request.data}")
+
+    if request.content_type == 'text/plain;charset=UTF-8':
+        data = request.get_data(as_text=True)
+        data = json.loads(data)
+    else:
+        data = request.get_json()
+
     user_id = data['userId']
     task_id = data['taskId']
     time_spent = data['timeSpent']
+    
+    print(f"Received update-time request: user_id={user_id}, task_id={task_id}, time_spent={time_spent}")
 
     # Assuming 'update_feedback' is the function that updates your JSON file
     # You might need to adjust this part to correctly update the time spent on a specific question

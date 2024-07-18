@@ -78,25 +78,39 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 let startTime = Date.now();
+    console.log("Start time set:", startTime);
 
-function sendTimeSpent() {
-    let endTime = Date.now();
-    let timeSpent = (endTime - startTime) / 1000;  // time spent in seconds
-    let taskId = document.getElementById('task-id').value;
-    fetch('/update-time', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
+    function sendTimeSpent() {
+        let endTime = Date.now();
+        let timeSpent = (endTime - startTime) / 1000;  // time spent in seconds
+        let taskId = document.getElementById('task-id').value;
+    
+        console.log("Sending time spent data:", {
             userId: 'test_user',
             taskId: taskId,
             timeSpent: timeSpent
-        })
-    });
-}
+        });
+    
+        let data = JSON.stringify({
+            userId: 'test_user',
+            taskId: taskId,
+            timeSpent: timeSpent
+        });
+    
+        if (navigator.sendBeacon) {
+            navigator.sendBeacon('/update-time', data);
+        } else {
+            fetch('/update-time', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',  // Setzen des richtigen Content-Type Headers
+                },
+                body: data
+            });
+        }
+    }
 
-window.addEventListener('beforeunload', sendTimeSpent);
+    window.addEventListener('beforeunload', sendTimeSpent);
 
 // Toggle popup menu visibility
 function togglePopupMenu() {
