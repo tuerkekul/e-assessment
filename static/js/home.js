@@ -76,3 +76,39 @@ document.addEventListener("DOMContentLoaded", function() {
         document.getElementById('deep-dive-button').disabled = true; // Button wieder deaktivieren
     });
 });
+
+let startTime = Date.now();
+
+function sendTimeSpent() {
+    let endTime = Date.now();
+    let timeSpent = (endTime - startTime) / 1000;  // time spent in seconds
+    let taskId = document.getElementById('task-id').value;
+    fetch('/update-time', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            userId: 'test_user',
+            taskId: taskId,
+            timeSpent: timeSpent
+        })
+    });
+}
+
+window.addEventListener('beforeunload', sendTimeSpent);
+
+// Toggle popup menu visibility
+function togglePopupMenu() {
+    const popupMenu = document.getElementById('popup-menu');
+    popupMenu.style.display = popupMenu.style.display === 'block' ? 'none' : 'block';
+}
+
+// Close the popup if clicked outside
+window.addEventListener('click', function (event) {
+    const popupMenu = document.getElementById('popup-menu');
+    const button = document.getElementById('floating-button');
+    if (!popupMenu.contains(event.target) && !button.contains(event.target)) {
+        popupMenu.style.display = 'none';
+    }
+});

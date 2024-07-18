@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="/static/css/styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/assessment.js"></script>
+
 </head>
 
 <body class="dark-mode">
@@ -148,21 +150,6 @@
             });
         }
     });
-
-        // Toggle popup menu visibility
-        function togglePopupMenu() {
-            const popupMenu = document.getElementById('popup-menu');
-            popupMenu.style.display = popupMenu.style.display === 'block' ? 'none' : 'block';
-        }
-
-        // Close the popup if clicked outside
-        window.addEventListener('click', function (event) {
-            const popupMenu = document.getElementById('popup-menu');
-            const button = document.getElementById('floating-button');
-            if (!popupMenu.contains(event.target) && !button.contains(event.target)) {
-                popupMenu.style.display = 'none';
-            }
-        });
     </script>
 </body>
 
