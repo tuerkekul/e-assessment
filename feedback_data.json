@@ -6,17 +6,8 @@
                     {
                         "QuestionID": 0,
                         "Response": true,
-                        "Attempts": 59,
-                        "Submissions": [
-                            [
-                                5345,
-                                false
-                            ],
-                            [
-                                12340,
-                                true
-                            ]
-                        ]
+                        "Attempts": 58,
+                        "Submissions": [[5345, false], [12340, true]]
                     },
                     {
                         "QuestionID": 1,
@@ -44,7 +35,7 @@
                         "Attempts": 49
                     }
                 ],
-                "TimeTaken": 4171.799784917831
+                "TimeTaken": 4163.950784917831
             },
             "task2": {
                 "Questions": [

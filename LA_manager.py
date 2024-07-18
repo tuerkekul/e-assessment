@@ -70,39 +70,6 @@ def update_time_taken(user_id, task_id, time_taken):
     save_data(data)
 
 
-def update_time_taken_per_submit(user_id, task_id, question_id, time_taken, success):
-    data = load_data()
-
-    # Ensure the user exists
-    if user_id not in data:
-        data[user_id] = {"Tasks": {}}
-
-    # Ensure the task exists for the user
-    if task_id not in data[user_id]["Tasks"]:
-        data[user_id]["Tasks"][task_id] = {"Questions": []}
-
-    # Find or create the question
-    question_found = False
-    for question in data[user_id]["Tasks"][task_id]["Questions"]:
-        if question["QuestionID"] == question_id:
-            question_found = True
-            # Ensure the Submissions key exists
-            if "Submissions" not in question:
-                question["Submissions"] = []
-            # Append the new submission
-            question["Submissions"].append([time_taken, success])
-            break
-
-    if not question_found:
-        data[user_id]["Tasks"][task_id]["Questions"].append({
-            "QuestionID": question_id,
-            "Submissions": [[time_taken, success]]
-        })
-
-    # Save the updated data
-    save_data(data)
-
-
 def get_all_data():
     data = load_data()
     return data

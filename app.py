@@ -253,22 +253,6 @@ def update_time():
     return jsonify(success=True)
 
 
-@app.route('/update-submission', methods=['POST'])
-def update_submission():
-    data = request.get_json()
-    user_id = data['userId']
-    task_id = data['taskId']
-    question_id = data['questionId']
-    time_taken = data['timeTaken']
-    success = data['success']
-
-    # Call the update method on LA_manager (or your equivalent class)
-    # This method needs to be implemented in LA_manager to handle the update logic
-    LA_manager.update_time_taken_per_submit(user_id, task_id, question_id, time_taken, success)
-    print(f"Debugging update_submission: Time Taken: {time_taken}, Success: {success}")
-    return jsonify(success=True)
-
-
 @app.route('/assessment')
 def assessment():
     data = LA_manager.get_all_data()
