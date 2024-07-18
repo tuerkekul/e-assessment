@@ -103,6 +103,16 @@ def update_time_taken_per_submit(user_id, task_id, question_id, time_taken, succ
     save_data(data)
 
 
+# Example content from LA_manager.py
+def get_task_data(user_id, task_id):
+    with open('feedback_data.json', 'r') as file:
+        feedback_data = json.load(file)
+    user_data = feedback_data.get(user_id)
+    if not user_data or 'Tasks' not in user_data or task_id not in user_data['Tasks']:
+        return None
+    return user_data['Tasks'][task_id]
+
+
 def get_all_data():
     data = load_data()
     return data

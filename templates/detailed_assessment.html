@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Assessment Data</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/static/js/assessment.js"></script>
+</head>
+
+<body class="dark-mode">
+
+<button id="floating-button" class="floating-button" onclick="togglePopupMenu()">
+  <span class="navbar-toggler-icon"></span>
+</button>
+<div id="popup-menu" class="popup-menu">
+  <a href="/task/task1">Task 1</a>
+  <a href="/task/task2">Task 2</a>
+  <a href="/task/task3">Task 3</a>
+  <a href="/task/task4">Task 4</a>
+  <a href="/task/task5">Task 5</a>
+  <a href="/assessment">Learning Analytics</a>
+</div>
+
+<div class="container mt-5 dark-mode">
+  <h1 class="text-center dark-mode">Task Assessment Overview</h1>
+
+  <div id="chartContainer" class="mt-5">
+    <h2 class="dark-mode">Task {{ task_id }} All Submissions</h2>
+    <canvas id="taskChart" width="400" height="200"></canvas>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const data = {{ data | tojson }};
+
+    if (data && data.Questions && data.Questions[0] && data.Questions[0].Submissions) {
+      displayChart(data.Questions[0].Submissions);
+    } else {
+      alert('Task data not found or Question 0 has no submissions.');
+    }
+  });
+
+  function displayChart(submissions) {
+    const chartContainer = document.getElementById('chartContainer');
+    chartContainer.style.display = 'block';
+
+    const submissionTimes = [];
+    const submissionResults = [];
+    const backgroundColors = [];
+
+    submissions.forEach((submission, submissionIndex) => {
+      submissionTimes.push(`Submission ${submissionIndex + 1}`);
+      submissionResults.push(submission[0]);
+      backgroundColors.push(submission[1] ? 'rgba(75, 192, 192, 0.2)' : 'rgba(255, 99, 132, 0.2)');
+    });
+
+    const ctx = document.getElementById('taskChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: submissionTimes,
+        datasets: [{
+          label: 'Time Taken (s)',
+          data: submissionResults,
+          backgroundColor: backgroundColors,
+          borderColor: backgroundColors.map(color => color.replace('0.2', '1')),
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        },
+        plugins: {
+          legend: {
+            display: false
+          }
+        }
+      }
+    });
+  }
+</script>
+</body>
+
+</html>

@@ -285,7 +285,17 @@ def assessment():
     user_data = data.get("test_user", {})
     return render_template('assessment.html', data=user_data, user_id="test_user")
 
+@app.route('/detailed_assessment/<task_id>')
+def detailed_assessment(task_id):
+    user_id = 'test_user'  # Assuming 'test_user' is the user ID for this example
+    task_data = LA_manager.get_task_data(user_id, task_id)
 
+    if not task_data:
+        return "Task not found", 404
+
+    return render_template('detailed_assessment.html', task_id=task_id, data=task_data)
+
+    return render_template('detailed_assessment.html', user_id="test_user")
 
 if __name__ == '__main__':
     app.run(debug=True)
