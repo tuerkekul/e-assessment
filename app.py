@@ -12,9 +12,6 @@ import LA_manager
 app = Flask(__name__)
 openai.api_key = '***REMOVED***'
 
-# Assuming this dictionary is used to store the start time for each user/task
-start_times = {}
-
 # Speicher
 generated_feedback = {}
 
@@ -140,7 +137,6 @@ def home():
 
 @app.route('/task/<task_id>')
 def task(task_id):
-    start_times[("test_user", task_id)] = time.time()
     task = tasks[task_id]
     return render_template('home.html', task=task['description'], code=task['code'], task_id=task_id)
 
@@ -160,17 +156,6 @@ def check_solution():
 
     # Use LA_manager to increment submission count
     LA_manager.update_feedback("test_user", task_id, 0, is_correct, 1)
-
-    # Calculate the time taken since the task was loaded
-    start_time = start_times.get(("test_user", task_id))
-    if start_time is None:
-        time_taken = 0
-    else:
-        time_taken = round(time.time() - start_time)
-    LA_manager.update_time_taken_per_submit("test_user", task_id, 0, time_taken, is_correct)
-    start_times[("test_user", task_id)] = time.time()
-    app.logger.debug(f"Time taken for task {task_id}: {time_taken} and was {is_correct}")
-
 
     return jsonify(correct=is_correct, feedback=feedback)
 
@@ -265,6 +250,22 @@ def update_time():
     LA_manager.update_time_taken(user_id, task_id, time_spent)
     print(time_spent)
 
+    return jsonify(success=True)
+
+
+@app.route('/update-submission', methods=['POST'])
+def update_submission():
+    data = request.get_json()
+    user_id = data['userId']
+    task_id = data['taskId']
+    question_id = data['questionId']
+    time_taken = data['timeTaken']
+    success = data['success']
+
+    # Call the update method on LA_manager (or your equivalent class)
+    # This method needs to be implemented in LA_manager to handle the update logic
+    LA_manager.update_time_taken_per_submit(user_id, task_id, question_id, time_taken, success)
+    print(f"Debugging update_submission: Time Taken: {time_taken}, Success: {success}")
     return jsonify(success=True)
 
 
