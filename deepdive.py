@@ -43,7 +43,7 @@ deepdive_questions = {
             {
                 "template": "Als was fungiert die Variable `Zahl`?",
                 "type": "freitext",
-                "answer": "`Zahl` fungiert als Eingabevariable, die überprüft wird, ob sie gerade oder ungerade ist."
+                "answer": "Die Variable 'Zahl' dient als Eingabevariable. (Die überprüft wird, ob sie gerade oder ungerade ist.)"
             },
             {
                 "template": "Was ist das Ergebnis von 14 % 12?",
