@@ -196,7 +196,7 @@ def check_deep_dive_answer():
             return jsonify(correct=False, correct_answers=None)
 
     if question_type == "freitext":
-        request_message = f"Check the input for its content against the provided answer and determine if it matches in terms of content. If it matches, respond with 'Correct'. Otherwise, respond with 'Incorrect'.\n\nQuestion: {question_data['question']}\nUser Answer: {user_answer}\nExpected Answer: {answer}"
+        request_message = f"Check the input for its content against the provided answer and determine if it matches in terms of content. if the spelling is a bit different dismiss the spelling mistakes and check if the answer could still be correct. If it matches, respond with 'Correct'. Otherwise, respond with 'Incorrect'.\n\nQuestion: {question_data['question']}\nUser Answer: {user_answer}\nExpected Answer: {answer}"
         response = openai.ChatCompletion.create(
             model="gpt-4o",
             messages=[
