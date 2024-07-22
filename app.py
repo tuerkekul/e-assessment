@@ -43,7 +43,7 @@ def check_code(task_id, user_code):
         messages=[
             {"role": "system", "content": "You are a helpful assistant."},
             {"role": "user",
-             "content": f"Check if the following code solves the task correctly:\nTask: {task['description']}\nCode:\n{user_code}\nSolution:\n{user_solution}\nAnswer only with 'Correct' or 'Incorrect'."}
+             "content": f"Check if the following code solves the task correctly:\nTask: {task['description']}\nUser Code:\n{user_code}\nExpected Solution:\n{user_solution}\nIf the user's code is correct and produces the expected output, respond with 'Correct'. Otherwise, respond with 'Incorrect'"}
         ]
     )
 
@@ -69,9 +69,9 @@ def get_feedback(task_id, user_code):
         model="gpt-4o",
         messages=[
             {"role": "system",
-             "content": "You are a helpful assistant. Answer in German. Give short feedback answers. Don't be too strict with the feedback, the target group is students. Answer with text only and without code blocks. If the answer is wrong, don't say the correct answer directly, but give a hint. If you read *DeineTestzahl* in the solution, then this is just an example and has been replaced by the user with a number, so the value should be entered statically by the user."},
+             "content": "You are a helpful assistant. Answer in German. Give short feedback answers. Don't be too strict with the feedback, the target group is students. Answer with text only and without code blocks. If the answer is wrong, don't say the correct answer directly, but give a hint. If you read *DeineTestzahl* in the solution, then this is just an example and has been replaced by the user with a number, so the value should be entered statically by the user. Do not mention replacing *DeineTestzahl* in the feedback. If the code is correct, do not provide any improvement suggestions."},
             {"role": "user",
-             "content": f"Provide feedback on the following code:\nTask: {task['description']}\nCode:\n{user_code}"}
+             "content": f"Provide feedback on the following code without mentioning anything about replacing variables, placeholders, or testing different numbers:\nTask: {task['description']}\nCode:\n{user_code}"}
         ]
     )
     return response['choices'][0]['message']['content'].strip()
